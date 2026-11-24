@@ -1,0 +1,19 @@
+                <div class="availability-item">
+                    <strong>{{ colaboracion.titulo }}</strong>
+                    <p>{{ colaboracion.descripcion }}</p>
+                    <p>Tipo: {{ colaboracion.tipo }}</p>
+                    <p>Estado: {{ colaboracion.estado }}</p>
+                    <p>Puntos: {{ colaboracion.puntos_obtenidos }}</p>
+                    <p>Fecha de inicio: {{ colaboracion.fecha_inicio|date:"d/m/Y"|default:"Sin iniciar" }}</p>
+                    <p>Fecha de finalización: {{ colaboracion.fecha_finalizacion|date:"d/m/Y"|default:"Sin finalizar" }}</p>
+
+                    <a
+                        class="btn btn-primary"
+                        style="margin-top: 10px;"
+                        href="{% url 'detalle_colaboracion' colaboracion.id colaboracion.estado %}"
+                    >
+                        Ver colaboración
+                    </a>
+                </div>
+
+            

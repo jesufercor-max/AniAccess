@@ -1,0 +1,6 @@
+        <div class="availability-item">
+            <strong>{{ disponibilidad.idioma.nombre }} ({{ disponibilidad.idioma.codigo }})</strong>
+            <p>Subtítulos: {{ disponibilidad.subtitulos|yesno:"Sí,No" }} · Doblaje: {{ disponibilidad.doblaje|yesno:"Sí,No" }}</p>
+            <p>Inicio: {{ disponibilidad.fecha_inicio|date:"d/m/Y" }} · Fin: {{ disponibilidad.fecha_fin|date:"d/m/Y"|default:"Activa" }}</p>
+        </div>
+    

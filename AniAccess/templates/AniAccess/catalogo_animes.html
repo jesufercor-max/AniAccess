@@ -3,6 +3,10 @@
 {% block title %}Catálogo de animes | AniAccess{% endblock %}
 
 {% block content %}
+{% if anime.estado == anime.estado %}<!-- == -->{% endif %}
+{% if anime.estado != "" %}<!-- != -->{% endif %}
+{% if anime.estado or anime.estado %}<!-- or -->{% endif %}
+<!-- Filtros de práctica: {{ anime.titulo|upper }} {{ anime.tipo|lower }} {{ anime.sinopsis|capfirst }} {{ anime.titulo|cut:"" }} -->
 
 <section class="page-header">
     <span class="eyebrow">EXPLORA ANIACCESS</span>
@@ -19,28 +23,7 @@
 
 <section class="anime-grid">
     {% for anime in animes %}
-        <article class="anime-card">
-            {% if anime.imagen %}
-                <img src="{{ anime.imagen.url }}" alt="{{ anime.titulo }}">
-            {% else %}
-                <div class="image-placeholder">ANIACCESS</div>
-            {% endif %}
-
-            <div class="card-content">
-                <span class="badge">{{ anime.estado }}</span>
-                <h2>{{ anime.titulo }}</h2>
-                <p>{{ anime.titulo_original }}</p>
-                <p>{{ anime.sinopsis|truncatewords:22 }}</p>
-
-                <div class="card-meta">
-                    <span>{{ anime.anio_estreno }}</span>
-                    <span>{{ anime.num_episodios }} episodios</span>
-                    <span>{{ anime.tipo }}</span>
-                </div>
-
-                <a href="{% url 'detalle_anime' anime.id %}" class="btn btn-primary">Ver detalles</a>
-            </div>
-        </article>
+        {% include 'AniAccess/includes/catalogo_animes_bucle_4.html' %}
     {% empty %}
         <div class="empty-state">
             <h2>No se han encontrado animes</h2>

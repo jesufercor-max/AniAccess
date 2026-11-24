@@ -1,0 +1,11 @@
+            <div class="availability-item">
+                <strong>{{ colaboracion.titulo }}</strong>
+                <p>{{ colaboracion.descripcion }}</p>
+                <p>Tipo: {{ colaboracion.tipo }}</p>
+                <p>Estado: {{ colaboracion.estado }}</p>
+                <p>Puntos: {{ colaboracion.puntos_obtenidos }}</p>
+                <a href="{% url 'detalle_colaboracion' colaboracion.id colaboracion.estado %}" class="btn btn-primary" style="margin-top: 10px;">
+                    Ver colaboración
+                </a>
+            </div>
+        

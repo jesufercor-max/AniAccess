@@ -16,37 +16,7 @@
 <div class="ranking-list">
 
     {% for anime in animes %}
-
-        <article class="ranking-card">
-
-            <div class="ranking-position">
-                #{{ forloop.counter }}
-            </div>
-
-            {% if anime.imagen %}
-                <img src="{{ anime.imagen.url }}" alt="Portada de {{ anime.titulo }}">
-            {% else %}
-                <div class="image-placeholder">ANIACCESS</div>
-            {% endif %}
-
-            <div class="ranking-content">
-                <h2>{{ anime.titulo }}</h2>
-                <p>{{ anime.sinopsis|truncatewords:25 }}</p>
-
-                <div class="card-meta">
-                    <span>Media: {{ anime.media_puntuacion|floatformat:2 }}/5</span>
-                    <span>{{ anime.total_valoraciones }} valoraciones</span>
-                    <span>{{ anime.anio_estreno }}</span>
-                    <span>{{ anime.estado }}</span>
-                </div>
-
-                <a href="{% url 'detalle_anime' anime.id %}" class="btn btn-primary" style="margin-top: 10px;">
-                    Consultar anime
-                </a>
-            </div>
-
-        </article>
-
+        {% include 'AniAccess/includes/ranking_accesibilidad_bucle_1.html' %}
     {% empty %}
 
         <div class="empty-state">

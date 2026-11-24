@@ -3,6 +3,7 @@
 {% block title %}Favoritos de {{ usuario.nombre_usuario }} | AniAccess{% endblock %}
 
 {% block content %}
+<!-- Filtro de práctica: {{ usuario.nombre_usuario|title }} -->
 
 <section class="page-header">
     <span class="eyebrow">COLECCIÓN PERSONAL</span>
@@ -20,54 +21,7 @@
 <div class="anime-grid">
 
     {% for anime in animes %}
-
-        <article class="anime-card">
-
-            {% if anime.imagen %}
-                <img src="{{ anime.imagen.url }}" alt="Portada de {{ anime.titulo }}">
-            {% else %}
-                <div class="image-placeholder">ANIACCESS</div>
-            {% endif %}
-
-            <div class="card-content">
-                <span class="badge">{{ anime.estado }}</span>
-                <h2>{{ anime.titulo }}</h2>
-                <p>{{ anime.titulo_original }}</p>
-                <p>{{ anime.sinopsis|truncatewords:30 }}</p>
-
-                <div class="card-meta">
-                    <span>{{ anime.anio_estreno }}</span>
-                    <span>{{ anime.num_episodios }} episodios</span>
-                    <span>{{ anime.tipo }}</span>
-                </div>
-
-                <h3>Plataformas</h3>
-                <div class="card-meta">
-                    {% for plataforma in anime.plataformas.all %}
-                        <span>{{ plataforma.nombre }}</span>
-                    {% empty %}
-                        <p>No hay plataformas asociadas.</p>
-                    {% endfor %}
-                </div>
-
-                <h3>Disponibilidad por idioma</h3>
-                {% for disponibilidad in anime.disponibilidades.all %}
-                    <div class="availability-item">
-                        <strong>{{ disponibilidad.idioma.nombre }} ({{ disponibilidad.idioma.codigo }})</strong>
-                        <p>Subtítulos: {{ disponibilidad.subtitulos|yesno:"Sí,No" }} · Doblaje: {{ disponibilidad.doblaje|yesno:"Sí,No" }}</p>
-                        <p>Activa: {{ disponibilidad.activo|yesno:"Sí,No" }}</p>
-                    </div>
-                {% empty %}
-                    <p>No hay disponibilidades registradas.</p>
-                {% endfor %}
-
-                <a href="{% url 'detalle_anime' anime.id %}" class="btn btn-primary" style="margin-top: 15px;">
-                    Ver ficha completa
-                </a>
-            </div>
-
-        </article>
-
+        {% include 'AniAccess/includes/animes_favoritos_bucle_15.html' %}
     {% empty %}
 
         <div class="empty-state">

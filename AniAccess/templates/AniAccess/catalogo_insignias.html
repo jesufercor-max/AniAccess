@@ -16,52 +16,7 @@
 <div class="data-grid">
 
     {% for insignia in insignias %}
-
-    <article class="badge-card">
-
-        {% if insignia.icono %}
-        <img src="{{ insignia.icono.url }}" alt="Icono de {{ insignia.nombre }}">
-        {% else %}
-        <div class="badge-icon">★</div>
-        {% endif %}
-
-        <span class="badge">Insignia AniAccess</span>
-
-        <h2>{{ insignia.nombre }}</h2>
-
-        <p>{{ insignia.descripcion }}</p>
-
-        <div class="card-meta">
-            <span>{{ insignia.puntos_necesarios }} pts</span>
-            <span>{{ insignia.colaboraciones_necesarias }} colab.</span>
-            <span>{{ insignia.total_voluntarios }} voluntarios</span>
-        </div>
-
-        <div class="availability-item">
-            <strong>Activa:</strong>
-            <p>{{ insignia.activa|yesno:"Sí,No" }}</p>
-        </div>
-
-        <h3 style="margin-top: 20px;">Voluntarios que la han conseguido</h3>
-
-        {% for voluntario in insignia.voluntarios.all %}
-
-        <div class="availability-item">
-            <strong>{{ voluntario.nombre_publico }}</strong>
-            <p>Usuario: @{{ voluntario.usuario.nombre_usuario }}</p>
-            <p>Especialidad: {{ voluntario.especialidad }}</p>
-            <p>Puntos: {{ voluntario.puntos }}</p>
-            <p>Colaboraciones completadas: {{ voluntario.colaboraciones_completadas }}</p>
-        </div>
-
-        {% empty %}
-
-        <p>Todavía ningún voluntario ha conseguido esta insignia.</p>
-
-        {% endfor %}
-
-    </article>
-
+        {% include 'AniAccess/includes/catalogo_insignias_bucle_2.html' %}
     {% empty %}
 
     <div class="empty-state">

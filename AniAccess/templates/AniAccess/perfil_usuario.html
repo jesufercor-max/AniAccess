@@ -83,12 +83,8 @@
             <h3 style="margin-top: 20px;">Tipos de discapacidad</h3>
 
             {% for tipo in usuario.perfil_accesibilidad.tipos_discapacidad.all %}
-                <div class="availability-item">
-                    <strong>{{ tipo.nombre }}</strong>
-                    <p>{{ tipo.descripcion }}</p>
-                    <p>Activo: {{ tipo.activo|yesno:"Sí,No" }}</p>
-                </div>
-            {% empty %}
+        {% include 'AniAccess/includes/perfil_usuario_bucle_5.html' %}
+    {% empty %}
                 <p>No hay preferencias adicionales.</p>
             {% endfor %}
 
@@ -103,16 +99,7 @@
     <h2>Valoraciones realizadas</h2>
 
     {% for valoracion in usuario.valoraciones.all %}
-        <div class="availability-item">
-            <h3>{{ valoracion.anime.titulo }}</h3>
-            <p><strong>Accesibilidad general:</strong> {{ valoracion.accesibilidad_general }}/5</p>
-            <p>{{ valoracion.comentario }}</p>
-            <p><strong>Fecha:</strong> {{ valoracion.fecha|date:"d/m/Y" }}</p>
-            <p><strong>Visible:</strong> {{ valoracion.visible|yesno:"Sí,No" }}</p>
-            <a href="{% url 'detalle_anime' valoracion.anime.id %}" class="btn btn-secondary" style="margin-top: 10px;">
-                Ver anime valorado
-            </a>
-        </div>
+        {% include 'AniAccess/includes/perfil_usuario_bucle_6.html' %}
     {% empty %}
         <p>Este usuario todavía no ha realizado valoraciones.</p>
     {% endfor %}
@@ -135,29 +122,16 @@
         <h3 style="margin-top: 20px;">Insignias</h3>
 
         {% for insignia in usuario.voluntario.insignias.all %}
-            <div class="availability-item">
-                <strong>{{ insignia.nombre }}</strong>
-                <p>{{ insignia.descripcion }}</p>
-                <p>Puntos necesarios: {{ insignia.puntos_necesarios }}</p>
-            </div>
-        {% empty %}
+        {% include 'AniAccess/includes/perfil_usuario_bucle_7.html' %}
+    {% empty %}
             <p>Todavía no tiene insignias.</p>
         {% endfor %}
 
         <h3 style="margin-top: 20px;">Colaboraciones</h3>
 
         {% for colaboracion in usuario.voluntario.colaboraciones.all %}
-            <div class="availability-item">
-                <strong>{{ colaboracion.titulo }}</strong>
-                <p>{{ colaboracion.descripcion }}</p>
-                <p>Tipo: {{ colaboracion.tipo }}</p>
-                <p>Estado: {{ colaboracion.estado }}</p>
-                <p>Puntos: {{ colaboracion.puntos_obtenidos }}</p>
-                <a href="{% url 'detalle_colaboracion' colaboracion.id colaboracion.estado %}" class="btn btn-primary" style="margin-top: 10px;">
-                    Ver colaboración
-                </a>
-            </div>
-        {% empty %}
+        {% include 'AniAccess/includes/perfil_usuario_bucle_8.html' %}
+    {% empty %}
             <p>No tiene colaboraciones registradas.</p>
         {% endfor %}
     </section>

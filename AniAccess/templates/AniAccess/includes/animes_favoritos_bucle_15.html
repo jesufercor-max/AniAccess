@@ -1,0 +1,44 @@
+        <article class="anime-card">
+
+            {% if anime.imagen %}
+                <img src="{{ anime.imagen.url }}" alt="Portada de {{ anime.titulo }}">
+            {% else %}
+                <div class="image-placeholder">ANIACCESS</div>
+            {% endif %}
+
+            <div class="card-content">
+                <span class="badge">{{ anime.estado }}</span>
+                <h2>{{ anime.titulo }}</h2>
+                <p>{{ anime.titulo_original }}</p>
+                <p>{{ anime.sinopsis|truncatewords:30 }}</p>
+
+                <div class="card-meta">
+                    <span>{{ anime.anio_estreno }}</span>
+                    <span>{{ anime.num_episodios }} episodios</span>
+                    <span>{{ anime.tipo }}</span>
+                </div>
+
+                <h3>Plataformas</h3>
+                <div class="card-meta">
+                    {% for plataforma in anime.plataformas.all %}
+        {% include 'AniAccess/includes/animes_favoritos_bucle_15_bucle_19.html' %}
+    {% empty %}
+                        <p>No hay plataformas asociadas.</p>
+                    {% endfor %}
+                </div>
+
+                <h3>Disponibilidad por idioma</h3>
+                {% for disponibilidad in anime.disponibilidades.all %}
+        {% include 'AniAccess/includes/animes_favoritos_bucle_15_bucle_20.html' %}
+    {% empty %}
+                    <p>No hay disponibilidades registradas.</p>
+                {% endfor %}
+
+                <a href="{% url 'detalle_anime' anime.id %}" class="btn btn-primary" style="margin-top: 15px;">
+                    Ver ficha completa
+                </a>
+            </div>
+
+        </article>
+
+    

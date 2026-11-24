@@ -1,0 +1,18 @@
+{% load static %}
+    <header class="main-header">
+        <div class="container navbar">
+            <a href="{% url 'index' %}" class="logo">
+                <img src="{% static 'AniAccess/img/logo.svg' %}" alt="" class="logo-symbol">
+                <span>AniAccess</span>
+            </a>
+            <nav class="main-nav">
+                <a href="{% url 'index' %}">Inicio</a>
+                <a href="{% url 'catalogo_animes' %}">Animes</a>
+                <a href="{% url 'comparador_plataformas' %}">Plataformas</a>
+                <a href="{% url 'buscador_accesibilidad' %}">Accesibilidad</a>
+                <a href="{% url 'ranking_accesibilidad' %}">Ranking</a>
+                <a href="{% url 'ranking_voluntarios' %}">Voluntariado</a>
+                <a href="{% url 'catalogo_insignias' %}">Insignias</a>
+            </nav>
+        </div>
+    </header>

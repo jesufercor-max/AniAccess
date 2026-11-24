@@ -1,0 +1,8 @@
+            <article class="availability-item">
+                <h3>{{ plataforma.nombre }}</h3>
+                <p>{{ plataforma.descripcion }}</p>
+                {% if plataforma.web %}
+                    <a href="{{ plataforma.web }}" target="_blank" rel="noopener" class="btn btn-secondary">Visitar web ↗</a>
+                {% endif %}
+            </article>
+        

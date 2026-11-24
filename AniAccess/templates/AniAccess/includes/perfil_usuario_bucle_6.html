@@ -1,0 +1,11 @@
+        <div class="availability-item">
+            <h3>{{ valoracion.anime.titulo }}</h3>
+            <p><strong>Accesibilidad general:</strong> {{ valoracion.accesibilidad_general }}/5</p>
+            <p>{{ valoracion.comentario }}</p>
+            <p><strong>Fecha:</strong> {{ valoracion.fecha|date:"d/m/Y" }}</p>
+            <p><strong>Visible:</strong> {{ valoracion.visible|yesno:"Sí,No" }}</p>
+            <a href="{% url 'detalle_anime' valoracion.anime.id %}" class="btn btn-secondary" style="margin-top: 10px;">
+                Ver anime valorado
+            </a>
+        </div>
+    

@@ -14,11 +14,19 @@ AniAccess/
 │   ├── migrations/
 │   ├── static/
 │   │   └── AniAccess/
-│   │       └── css/
-│   │           └── estilos.css
+│   │       ├── css/
+│   │       │   └── estilos.css
+│   │       ├── js/
+│   │       │   └── scripts.js
+│   │       └── img/
+│   │           └── logo.svg
 │   ├── templates/
 │   │   └── AniAccess/
 │   │       ├── base.html
+│   │       ├── navbar.html
+│   │       ├── footer.html
+│   │       ├── includes/
+│   │       │   └── (plantillas parciales para los bucles)
 │   │       ├── index.html
 │   │       ├── catalogo_animes.html
 │   │       ├── detalle_anime.html
@@ -134,3 +142,38 @@ El sistema se apoya en **12 modelos relacionales** registrados en `AniAccess/adm
 ## Consultas ORM y SQL RAW
 
 Todas las vistas implementan consultas optimizadas mediante el **ORM de Django** (`select_related`, `prefetch_related`, `annotate`, `Count`, `Avg`, objetos `Q` y `distinct`), acompañadas de su consulta equivalente en **SQL RAW** (`Model.objects.raw()`) documentada y comentada dentro de `AniAccess/views.py`.
+
+---
+
+## Templates de Django (actividad de plantillas)
+
+- `base.html` es la plantilla principal: incluye `navbar.html` y `footer.html` y define los bloques `header` y `content` (se conserva también `title`).
+- Todas las páginas heredan de `base.html` mediante `extends`.
+- El contenido de cada bucle `for` se ha separado en plantillas parciales dentro de `templates/AniAccess/includes/` y se inserta con `include`. Los bloques `empty` permanecen en las páginas originales.
+- Recursos estáticos: CSS `static/AniAccess/css/estilos.css`, JavaScript `static/AniAccess/js/scripts.js` y logotipo `static/AniAccess/img/logo.svg`, cargados con `static`.
+
+### Template tags utilizados y ubicación
+- `extends`: todas las páginas, incluidas las páginas de error.
+- `include`: `base.html` (menú y pie) y todas las plantillas que contienen bucles (parciales de `includes/`).
+- `block`: `base.html` (`title`, `header`, `content`).
+- `if` / `else`: condiciones de imágenes, enlaces, accesibilidad y datos opcionales en páginas de detalle y listas.
+- `for` / `empty`: catálogos, rankings, favoritos, plataformas, insignias, perfiles y detalles.
+- `url`: enlaces internos de navegación y botones.
+- `static` y `load`: carga de CSS, JavaScript y logotipo.
+
+### Operadores utilizados en condiciones `if`
+- `and`: `comparador_plataformas.html`, condición `disponibilidad.activo and not disponibilidad.fecha_fin`.
+- `not`: `comparador_plataformas.html`, condición de disponibilidad.
+- `==`, `!=` y `or`: `catalogo_animes.html` (comprobaciones dentro de comentarios HTML para no alterar el contenido visible).
+
+### Filtros utilizados
+- `date`: fechas de alta, valoraciones, disponibilidades y colaboraciones (`d/m/Y`).
+- `default`: fecha de fin de disponibilidad en `detalle_anime.html`.
+- `floatformat`: puntuaciones medias en detalle y ranking de accesibilidad.
+- `truncatewords`: sinopsis en catálogos, buscador y rankings.
+- `yesno`: campos booleanos de accesibilidad, disponibilidad y voluntariado.
+- `upper`, `lower`, `capfirst` y `cut`: ejemplos en `catalogo_animes.html` (comentario HTML).
+- `title`: ejemplo en `animes_favoritos.html` (comentario HTML).
+- `default_if_none`: ejemplo en `detalle_anime.html` (comentario HTML).
+
+Los filtros y operadores de demostración se encuentran en comentarios HTML, por lo que no cambian la presentación ni el texto visible de AniAccess.

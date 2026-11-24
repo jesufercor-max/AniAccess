@@ -1,0 +1,35 @@
+    <article class="platform-card">
+
+        {% if plataforma.logo %}
+        <img src="{{ plataforma.logo.url }}" alt="Logo de {{ plataforma.nombre }}">
+        {% endif %}
+
+        <h2>{{ plataforma.nombre }}</h2>
+        <p>{{ plataforma.descripcion }}</p>
+
+        <div class="card-meta">
+            <span>{{ plataforma.total_animes }} animes disponibles</span>
+            <span>Activa: {{ plataforma.activa|yesno:"Sí,No" }}</span>
+        </div>
+
+        {% if plataforma.web %}
+        <p>
+            <a href="{{ plataforma.web }}" target="_blank" rel="noopener" class="btn btn-secondary">
+                Visitar plataforma ↗
+            </a>
+        </p>
+        {% endif %}
+
+        <h3 style="margin-top: 20px;">Catálogo disponible</h3>
+
+        {% for disponibilidad in plataforma.disponibilidades.all %}
+        {% include 'AniAccess/includes/comparador_plataformas_bucle_9_bucle_21.html' %}
+    {% empty %}
+
+        <p>No hay disponibilidades registradas.</p>
+
+        {% endfor %}
+
+    </article>
+
+    

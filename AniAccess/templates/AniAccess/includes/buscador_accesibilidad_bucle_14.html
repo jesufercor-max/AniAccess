@@ -1,0 +1,28 @@
+        <article class="anime-card">
+            {% if anime.imagen %}
+                <img src="{{ anime.imagen.url }}" alt="Portada de {{ anime.titulo }}">
+            {% else %}
+                <div class="image-placeholder">ANIACCESS</div>
+            {% endif %}
+
+            <div class="card-content">
+                <h2>{{ anime.titulo }}</h2>
+                <p>{{ anime.titulo_original }}</p>
+                <p>{{ anime.sinopsis|truncatewords:30 }}</p>
+
+                <div class="accessibility-list">
+                    <span>Subtítulos accesibles: {{ anime.accesibilidad.subtitulos_accesibles|yesno:"Sí,No" }}</span>
+                    <span>Audiodescripción: {{ anime.accesibilidad.audiodescripcion|yesno:"Sí,No" }}</span>
+                    <span>Lengua de signos: {{ anime.accesibilidad.lengua_signos|yesno:"Sí,No" }}</span>
+                </div>
+
+                {% for tipo in anime.accesibilidad.tipos_discapacidad.all %}
+        {% include 'AniAccess/includes/buscador_accesibilidad_bucle_14_bucle_22.html' %}
+    {% endfor %}
+
+                <div style="margin-top: 15px;">
+                    <a class="btn btn-primary" href="{% url 'detalle_anime' anime.id %}">Ver ficha completa</a>
+                </div>
+            </div>
+        </article>
+    

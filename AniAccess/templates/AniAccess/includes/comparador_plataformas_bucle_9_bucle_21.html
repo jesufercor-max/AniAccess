@@ -1,0 +1,19 @@
+        {% if disponibilidad.activo and not disponibilidad.fecha_fin %}
+
+        <div class="availability-item">
+            <h3>{{ disponibilidad.anime.titulo }}</h3>
+            <p><strong>Título original:</strong> {{ disponibilidad.anime.titulo_original }}</p>
+            <p><strong>Idioma:</strong> {{ disponibilidad.idioma.nombre }} </p>
+            <p><strong>Subtítulos:</strong> {{ disponibilidad.subtitulos|yesno:"Sí,No" }} </p>
+            <p><strong>Doblaje:</strong> {{ disponibilidad.doblaje|yesno:"Sí,No" }}</p>
+            <p><strong>Fecha de inicio:</strong> {{ disponibilidad.fecha_inicio|date:"d/m/Y" }}</p>
+
+            <a class="btn btn-primary" style="margin-top: 10px;"
+                href="{% url 'detalle_anime' disponibilidad.anime.id %}">
+                Ver anime
+            </a>
+        </div>
+
+        {% endif %}
+
+        
