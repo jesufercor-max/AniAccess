@@ -1,23 +1,41 @@
-        <article class="anime-card">
-            {% if anime.imagen %}
-                <img src="{{ anime.imagen.url }}" alt="{{ anime.titulo }}">
-            {% else %}
-                <div class="image-placeholder">ANIACCESS</div>
-            {% endif %}
+<article class="anime-card">
+    {% if anime.imagen %}
+    <img src="{{ anime.imagen.url }}" alt="{{ anime.titulo }}">
+    {% else %}
+    <div class="image-placeholder">ANIACCESS</div>
+    {% endif %}
 
-            <div class="card-content">
-                <span class="badge">{{ anime.estado }}</span>
-                <h2>{{ anime.titulo }}</h2>
-                <p>{{ anime.titulo_original }}</p>
-                <p>{{ anime.sinopsis|truncatewords:22 }}</p>
+    <div class="card-content">
+        {% if anime.estado == "En emisión" or anime.estado == "En proceso" %}
+        <span class="badge">{{ anime.estado|upper }}</span>
+        {% else %}
+        <span class="badge">{{ anime.estado }}</span>
+        {% endif %}
 
-                <div class="card-meta">
-                    <span>{{ anime.anio_estreno }}</span>
-                    <span>{{ anime.num_episodios }} episodios</span>
-                    <span>{{ anime.tipo }}</span>
-                </div>
+        <h2>{{ anime.titulo|title }}</h2>
 
-                <a href="{% url 'detalle_anime' anime.id %}" class="btn btn-primary">Ver detalles</a>
-            </div>
-        </article>
-    
+        <p>{{ anime.titulo_original }}</p>
+
+        <p>{{ anime.sinopsis|default_if_none:"Sin sinopsis disponible"|capfirst|truncatewords:22 }}</p>
+
+        {% if anime.estado != "Finalizado" %}
+        <small>Anime no finalizado</small>
+        {% endif %}
+
+        {% if anime.num_episodios >= 12 %}
+        <small>Temporada de 12 o más episodios</small>
+        {% endif %}
+
+        {% if anime.imagen and anime.num_episodios > 0 %}
+        <small>Ficha completa</small>
+        {% endif %}
+
+        <div class="card-meta">
+            <span>{{ anime.anio_estreno }}</span>
+            <span>{{ anime.num_episodios }} episodios</span>
+            <span>{{ anime.tipo }}</span>
+        </div>
+
+        <a href="{% url 'detalle_anime' anime.id %}" class="btn btn-primary">Ver detalles</a>
+    </div>
+</article>

@@ -3,15 +3,16 @@
 {% block title %}Catálogo de animes | AniAccess{% endblock %}
 
 {% block content %}
-{% if anime.estado == anime.estado %}<!-- == -->{% endif %}
-{% if anime.estado != "" %}<!-- != -->{% endif %}
-{% if anime.estado or anime.estado %}<!-- or -->{% endif %}
-<!-- Filtros de práctica: {{ anime.titulo|upper }} {{ anime.tipo|lower }} {{ anime.sinopsis|capfirst }} {{ anime.titulo|cut:"" }} -->
 
 <section class="page-header">
     <span class="eyebrow">EXPLORA ANIACCESS</span>
     <h1>Catálogo de animes</h1>
+
     <p>Descubre tus próximos animes favoritos y consulta su información.</p>
+
+    <p>
+        Hay {{ animes|length }} anime{{ animes|length|pluralize:"s" }} en el catálogo.
+    </p>
 </section>
 
 <section class="search-section">
@@ -23,12 +24,12 @@
 
 <section class="anime-grid">
     {% for anime in animes %}
-        {% include 'AniAccess/includes/catalogo_animes_bucle_4.html' %}
+    {% include 'AniAccess/includes/catalogo_animes_bucle_4.html' %}
     {% empty %}
-        <div class="empty-state">
-            <h2>No se han encontrado animes</h2>
-            <p>Prueba con otro término de búsqueda.</p>
-        </div>
+    <div class="empty-state">
+        <h2>No se han encontrado animes</h2>
+        <p>Prueba con otro término de búsqueda.</p>
+    </div>
     {% endfor %}
 </section>
 
