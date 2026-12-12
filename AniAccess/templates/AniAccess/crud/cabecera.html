@@ -1,0 +1,13 @@
+<div class="gestion-top">
+<a href="{% url 'crud_inicio' %}">← Panel de gestión</a>
+<span>Administración · AniAccess</span>
+</div>
+{% for message in messages %}
+<p role="status" class="gestion-mensaje {{ message.tags }}">{{ message }}</p>
+{% endfor %}
+<nav class="gestion-acciones" aria-label="Operaciones CRUD">
+<a class="gestion-btn secundario" href="{% url 'menu_crear' %}">Crear</a>
+<a class="gestion-btn secundario" href="{% url 'menu_leer' %}">Consultar</a>
+<a class="gestion-btn secundario" href="{% url 'menu_actualizar' %}">Actualizar</a>
+<a class="gestion-btn peligro" href="{% url 'menu_eliminar' %}">Eliminar</a>
+</nav>

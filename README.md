@@ -25,6 +25,7 @@ AniAccess/
 │   │       ├── base.html
 │   │       ├── navbar.html
 │   │       ├── footer.html
+│   │       ├── crud/ (plantillas de gestión)
 │   │       ├── includes/
 │   │       │   └── (plantillas parciales para los bucles)
 │   │       ├── index.html
@@ -42,6 +43,7 @@ AniAccess/
 │   │       ├── 403.html
 │   │       ├── 404.html
 │   │       └── 500.html
+│   ├── forms.py
 │   ├── admin.py
 │   ├── models.py
 │   ├── urls.py
@@ -115,7 +117,9 @@ El sistema se apoya en **12 modelos relacionales** registrados en `AniAccess/adm
 
 1. **Activar el entorno virtual:**
    ```bash
+   python3 -m venv myvenv
    source myvenv/bin/activate
+   pip install -r requirements.txt
    ```
 
 2. **Aplicar las migraciones a la base de datos:**
@@ -123,19 +127,21 @@ El sistema se apoya en **12 modelos relacionales** registrados en `AniAccess/adm
    python3 manage.py migrate
    ```
 
-3. **Cargar los datos iniciales de prueba (fixture):**
+3. **Cargar los datos iniciales de prueba (fixture), solo si la base está vacía:**
    ```bash
    python3 manage.py loaddata datos_iniciales.json
    ```
 
-4. **Arrancar el servidor de desarrollo:**
+4. **Crear un administrador si no existe y arrancar el servidor:**
    ```bash
+   python3 manage.py createsuperuser
+   python3 manage.py check
    python3 manage.py runserver
    ```
 
 5. **Acceder a la aplicación:**
-   - Web pública: `http://127.0.0`
-   - Panel de administración: `http://127.0.0admin/`
+   - Web pública: `http://127.0.0.1:8000/`
+   - Panel de administración: `http://127.0.0.1:8000/admin/`
 
 ---
 
@@ -225,3 +231,44 @@ Las fechas se muestran utilizando el filtro `date`:
 
 También se utilizan los filtros `default` para mostrar textos alternativos
 cuando una fecha no está disponible.
+
+---
+## CRUD completo
+
+La rama `CRUD` parte de `Templates`, igual que `CRUD_Crear`, `CRUD_Leer`, `CRUD_Actualizar` y `CRUD_Eliminar`. Integra las cuatro operaciones sin merges. Se mantienen los modelos, las consultas originales y las plantillas. Las vistas están en `views.py`, los 18 formularios en `forms.py` y las rutas en `urls.py`. La carpeta `templates/AniAccess/crud/` contiene exclusivamente HTML reutilizable.
+
+Panel: http://127.0.0.1:8000/crud/ (requiere usuario activo con permiso staff).
+
+| Modelo | Crear | Leer | Actualizar | Eliminar |
+|---|---|---|---|---|
+| Anime | `/crud/crear/anime/` | `/crud/leer/anime/` | `/crud/actualizar/anime/` | `/crud/eliminar/anime/` |
+| Plataforma | `/crud/crear/plataforma/` | `/crud/leer/plataforma/` | `/crud/actualizar/plataforma/` | `/crud/eliminar/plataforma/` |
+| Usuario | `/crud/crear/usuario/` | `/crud/leer/usuario/` | `/crud/actualizar/usuario/` | `/crud/eliminar/usuario/` |
+| Valoracion | `/crud/crear/valoracion/` | `/crud/leer/valoracion/` | `/crud/actualizar/valoracion/` | `/crud/eliminar/valoracion/` |
+| Insignia | `/crud/crear/insignia/` | `/crud/leer/insignia/` | `/crud/actualizar/insignia/` | `/crud/eliminar/insignia/` |
+| Colaboracion | `/crud/crear/colaboracion/` | `/crud/leer/colaboracion/` | `/crud/actualizar/colaboracion/` | `/crud/eliminar/colaboracion/` |
+
+Actualizar y eliminar utilizan además `<int:pk>/` para seleccionar un registro. Crear y actualizar usan ModelForm, POST, CSRF e instance para editar; leer usa GET y tres filtros combinables; eliminar exige POST tras confirmación y controla relaciones protegidas. Las relaciones CASCADE pueden borrar dependencias.
+
+### Validaciones y widgets
+
+| Modelo | Crear y actualizar | Leer: tres campos y validaciones | Widget destacado |
+|---|---|---|---|
+| Anime | Título ≥3, sinopsis ≥10 | Título y tipo ≥2, año 1900–2100 | Textarea |
+| Plataforma | Nombre ≥2, descripción ≥10 | Nombre y web ≥2, activa mediante opciones | URLInput |
+| Usuario | Nombre ≥3, fecha no futura | Nombre ≥2, email válido, fecha no futura | DateInput |
+| Valoracion | Puntuación y audio 1–5 | Usuario y anime existentes, puntuación 1–5 | NumberInput |
+| Insignia | Nombre ≥3, descripción ≥10 | Nombre ≥2, puntos ≥0, activa mediante opciones | CheckboxInput |
+| Colaboracion | Título ≥3, descripción ≥10 | Título ≥2, tipo y estado mediante opciones | Select |
+
+Los campos de búsqueda son opcionales. Los errores se muestran junto al campo. Las imágenes (portada, logo e icono) y archivos de colaboración se reciben con request.FILES y multipart/form-data; máximo 5 MB por archivo nuevo. Colaboración admite PDF, TXT, SRT y VTT. Si falla la validación se debe volver a seleccionar el archivo nuevo. Al editar sin subir otro archivo se conserva el existente, salvo que se marque limpiar. Borrar un registro no borra automáticamente el archivo físico.
+
+### Diseño y pruebas
+
+El panel muestra contadores, tarjetas, navegación entre operaciones, accesos a edición y borrado desde búsquedas y mensajes. Se reutilizan las variables originales de AniAccess y se mantiene el diseño adaptable.
+
+Comprobar los seis modelos: crear un registro válido e inválido, buscar con tres filtros, editar sin duplicar, cancelar y confirmar borrado; comprobar archivos, acceso sin permisos y 404.
+
+### Rúbrica
+
+6 × (0,50 crear + 0,50 leer + 0,25 actualizar + 0,25 eliminar) = 9 puntos; subida y visualización multimedia = 1 punto adicional. Total máximo: 10 puntos, sujeto a las pruebas y evaluación.

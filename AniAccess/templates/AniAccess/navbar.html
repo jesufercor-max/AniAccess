@@ -13,6 +13,7 @@
                 <a href="{% url 'ranking_accesibilidad' %}">Ranking</a>
                 <a href="{% url 'ranking_voluntarios' %}">Voluntariado</a>
                 <a href="{% url 'catalogo_insignias' %}">Insignias</a>
+                {% if request.user.is_staff %}<a href="{% url 'crud_inicio' %}">Gestión</a>{% else %}<a href="{% url 'admin:login' %}?next=/crud/">Acceso gestión</a>{% endif %}
             </nav>
         </div>
     </header>

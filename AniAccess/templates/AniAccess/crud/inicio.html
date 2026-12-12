@@ -1,0 +1,36 @@
+{% extends 'AniAccess/base.html' %}
+{% block title %}Gestión · AniAccess{% endblock %}
+{% block content %}
+<section class="gestion">
+{% include 'AniAccess/crud/cabecera.html' %}
+<header class="gestion-hero">
+<span>ADMINISTRACIÓN</span>
+<h1>
+{% if operacion %}{{ operacion|capfirst }} registros{% else %}Panel de gestión{% endif %}
+</h1>
+<p>Gestiona los seis modelos de AniAccess desde un único lugar.</p>
+</header>
+<div class="gestion-grid">
+{% for modelo in modelos %}
+<article class="gestion-card">
+<span class="gestion-total">{{ modelo.total }} registros</span>
+<h2>{{ modelo.nombre }}</h2>
+<div class="gestion-acciones">
+{% if not operacion or operacion == "crear" %}
+<a class="gestion-btn" href="{% url modelo.crear %}">Crear</a>
+{% endif %}
+{% if not operacion or operacion == "leer" %}
+<a class="gestion-btn secundario" href="{% url modelo.leer %}">Consultar</a>
+{% endif %}
+{% if not operacion or operacion == "actualizar" %}
+<a class="gestion-btn secundario" href="{% url modelo.actualizar %}">Actualizar</a>
+{% endif %}
+{% if not operacion or operacion == "eliminar" %}
+<a class="gestion-btn peligro" href="{% url modelo.eliminar %}">Eliminar</a>
+{% endif %}
+</div>
+</article>
+{% endfor %}
+</div>
+</section>
+{% endblock %}

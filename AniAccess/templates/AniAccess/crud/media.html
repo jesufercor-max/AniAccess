@@ -1,0 +1,12 @@
+{% if objeto.imagen %}
+<img class="gestion-imagen" src="{{ objeto.imagen.url }}" alt="Portada de {{ objeto }}">
+{% endif %}
+{% if objeto.logo %}
+<img class="gestion-imagen" src="{{ objeto.logo.url }}" alt="Logo de {{ objeto }}">
+{% endif %}
+{% if objeto.icono %}
+<img class="gestion-imagen" src="{{ objeto.icono.url }}" alt="Icono de {{ objeto }}">
+{% endif %}
+{% if objeto.archivo_entrega %}
+<a class="gestion-archivo" href="{{ objeto.archivo_entrega.url }}">Ver archivo adjunto</a>
+{% endif %}

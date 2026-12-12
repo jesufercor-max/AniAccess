@@ -1,0 +1,17 @@
+{% extends 'AniAccess/base.html' %}
+{% block title %}Eliminar · AniAccess{% endblock %}
+{% block content %}
+<section class="gestion">
+{% include 'AniAccess/crud/cabecera.html' %}
+<div class="gestion-panel">
+<h1>Confirmar eliminación</h1>
+{% include 'AniAccess/crud/media.html' %}
+<h2>{{ objeto }}</h2>
+<p class="gestion-mensaje error">Esta acción es irreversible. También pueden eliminarse registros relacionados mediante CASCADE.</p>
+<form method="post">
+{% csrf_token %}
+<button class="gestion-btn peligro">Confirmar eliminación</button> <a class="gestion-btn secundario" href="{% url volver %}">Cancelar</a>
+</form>
+</div>
+</section>
+{% endblock %}
