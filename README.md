@@ -3,6 +3,7 @@
 ## Autor
 
 Jesús Fernández  
+Álvaro Lorenzo 
 2.º DAW – IES Polígono Sur  
 Curso 2026/2027
 
