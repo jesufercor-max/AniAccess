@@ -561,3 +561,81 @@ h1, h2, h3 {
     margin-bottom: 18px;
     background: var(--surface-light);
 }
+/* ==========================================
+   CRUD - BUSQUEDA AVANZADA
+   ========================================== */
+
+.crud-formulario {
+    padding: 25px;
+    background-color: #ffffff;
+    color: #222222;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.crud-campo {
+    margin-bottom: 15px;
+}
+
+.crud-campo label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.crud-campo input:not([type="checkbox"]),
+.crud-campo select,
+.crud-campo textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.crud-error {
+    color: #b91c1c;
+    background-color: #fee2e2;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.crud-boton {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.crud-boton:hover {
+    background-color: #1d4ed8;
+}
+
+.crud-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.crud-tarjeta {
+    padding: 20px;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #222222;
+    overflow-wrap: anywhere;
+}
+
+.crud-imagen {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background-color: #eeeeee;
+}

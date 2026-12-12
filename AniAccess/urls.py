@@ -13,4 +13,49 @@ urlpatterns = [
     path('voluntariado/', views.ranking_voluntarios, name='ranking_voluntarios'),
     path('voluntariado/insignias/', views.catalogo_insignias, name='catalogo_insignias'),
     path('voluntariado/colaboraciones/<int:id>/<str:estado>/', views.detalle_colaboracion, name='detalle_colaboracion'),
+    # ==========================================
+# CRUD - LEER
+# ==========================================
+
+path(
+    'crud/leer/',
+    views.menu_leer,
+    name='menu_leer'
+),
+
+path(
+    'crud/leer/anime/',
+    views.buscar_animes,
+    name='buscar_animes'
+),
+
+path(
+    'crud/leer/plataforma/',
+    views.buscar_plataformas,
+    name='buscar_plataformas'
+),
+
+path(
+    'crud/leer/usuario/',
+    views.buscar_usuarios,
+    name='buscar_usuarios'
+),
+
+path(
+    'crud/leer/valoracion/',
+    views.buscar_valoraciones,
+    name='buscar_valoraciones'
+),
+
+path(
+    'crud/leer/insignia/',
+    views.buscar_insignias,
+    name='buscar_insignias'
+),
+
+path(
+    'crud/leer/colaboracion/',
+    views.buscar_colaboraciones,
+    name='buscar_colaboraciones'
+),
 ]

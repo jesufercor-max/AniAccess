@@ -1,227 +1,170 @@
-# AniAccess — Plataforma de Anime Accesible
+# AniAccess – CRUD Leer
 
-**AniAccess** es una aplicación web desarrollada con **Django** cuyo objetivo es facilitar el acceso al anime a personas con distintas necesidades de accesibilidad (auditiva, visual o fotosensible), conectando información sobre catálogos, plataformas de streaming, valoraciones de la comunidad y un sistema de voluntariado colaborativo.
+## Autor
 
----
+Jesús Fernández Álvaro Lorenzo  
+2.º DAW – IES Polígono Sur  
+Curso 2026/2027
 
-## Estructura del proyecto
+## 1. Descripción
 
-```text
-AniAccess/
-├── AniAccess/
-│   ├── fixtures/
-│   │   └── datos_iniciales.json
-│   ├── migrations/
-│   ├── static/
-│   │   └── AniAccess/
-│   │       ├── css/
-│   │       │   └── estilos.css
-│   │       ├── js/
-│   │       │   └── scripts.js
-│   │       └── img/
-│   │           └── logo.svg
-│   ├── templates/
-│   │   └── AniAccess/
-│   │       ├── base.html
-│   │       ├── navbar.html
-│   │       ├── footer.html
-│   │       ├── includes/
-│   │       │   └── (plantillas parciales para los bucles)
-│   │       ├── index.html
-│   │       ├── catalogo_animes.html
-│   │       ├── detalle_anime.html
-│   │       ├── comparador_plataformas.html
-│   │       ├── buscador_accesibilidad.html
-│   │       ├── perfil_usuario.html
-│   │       ├── animes_favoritos.html
-│   │       ├── ranking_accesibilidad.html
-│   │       ├── ranking_voluntarios.html
-│   │       ├── detalle_colaboracion.html
-│   │       ├── catalogo_insignias.html
-│   │       ├── 400.html
-│   │       ├── 403.html
-│   │       ├── 404.html
-│   │       └── 500.html
-│   ├── admin.py
-│   ├── models.py
-│   ├── urls.py
-│   └── views.py
-├── media/
-│   ├── animes/
-│   ├── plataformas/
-│   └── insignias/
-├── mysite/
-│   ├── settings.py
-│   └── urls.py
-├── db.sqlite3
-├── manage.py
-└── README.md
-```
+En esta rama se desarrolla la operación de lectura del CRUD de seis modelos de AniAccess mediante formularios de búsqueda avanzada.
 
----
+Cada formulario dispone de tres campos de búsqueda que pueden utilizarse individualmente o combinarse entre sí.
 
-## Modelos de datos (`AniAccess/models.py`)
+Esta rama es independiente de CRUD_Crear, CRUD_Actualizar y CRUD_Eliminar.
 
-El sistema se apoya en **12 modelos relacionales** registrados en `AniAccess/admin.py`:
+## 2. Modelos utilizados
 
-1. **`Anime`**: Información general de cada obra (`titulo`, `titulo_original`, `sinopsis`, `anio_estreno`, `num_episodios`, `tipo`, `estado`, `imagen`).
-2. **`Plataforma`**: Servicios de streaming (`Crunchyroll`, `Netflix`, `Prime Video`, etc.) con logotipo (`logo`).
-3. **`Disponibilidad`**: Tabla intermedia (`through`) entre `Anime`, `Plataforma` e `Idioma` con atributos propios (`subtitulos`, `doblaje`, `fecha_inicio`, `fecha_fin`, `activo`).
-4. **`Accesibilidad`**: Ficha `OneToOne` asociada a cada anime con sus opciones (`subtitulos_accesibles`, `audiodescripcion`, `descripcion_sonidos`, `lengua_signos`, `doblaje`, `contraste_visual`).
-5. **`TipoDiscapacidad`**: Clasificación de necesidades (`Discapacidad Auditiva`, `Discapacidad Visual`, `Sensibilidad Fotosensible`).
-6. **`Idioma`**: Catálogo de idiomas y códigos ISO (`es-ES`, `ja-JP`, `en-US`).
-7. **`Usuario`**: Cuentas de usuario de la plataforma.
-8. **`PerfilAccesibilidad`**: Preferencias individuales `OneToOne` de cada usuario.
-9. **`Valoracion`**: Puntuaciones y reseñas de accesibilidad realizadas por los usuarios sobre los animes.
-10. **`Voluntario`**: Perfil colaborador asociado `OneToOne` a un usuario, con puntos y especialidad.
-11. **`Colaboracion`**: Trabajos de subtitulado, audiodescripción o revisión realizados por voluntarios.
-12. **`Insignia`**: Logros y reconocimientos desbloqueables por los voluntarios con icono personalizado (`icono`).
+- Anime.
+- Plataforma.
+- Usuario.
+- Valoracion.
+- Insignia.
+- Colaboracion.
 
----
+## 3. Archivos creados y modificados
 
-## Mapa de URLs y Vistas
+- `AniAccess/forms.py`: formularios de búsqueda y validaciones.
+- `AniAccess/views.py`: consultas y filtrado de resultados.
+- `AniAccess/urls.py`: rutas de acceso a las búsquedas.
+- `AniAccess/templates/AniAccess/crud/menu_leer.html`: menú de búsqueda.
+- `AniAccess/templates/AniAccess/crud/leer.html`: formularios y resultados.
+- `AniAccess/templates/AniAccess/navbar.html`: enlace de navegación.
+- `AniAccess/static/AniAccess/css/estilos.css`: estilos de formularios y resultados.
 
-| Nº | Sección | Ruta URL | Nombre de ruta (`name`) | Vista (`views.py`) |
-| :- | :--- | :--- | :--- | :--- |
-| 0 | **Inicio** | `/` | `index` | `index` |
-| 1 | **Catálogo de animes** | `/animes/` | `catalogo_animes` | `catalogo_animes` |
-| 2 | **Detalle del anime** | `/animes/<int:id>/` | `detalle_anime` | `detalle_anime` |
-| 3 | **Comparador de plataformas** | `/plataformas/` | `comparador_plataformas` | `comparador_plataformas` |
-| 4 | **Buscador de accesibilidad** | `/accesibilidad/` | `buscador_accesibilidad` | `buscador_accesibilidad` |
-| 5 | **Perfil de usuario** | `/usuarios/<str:nombre>/` | `perfil_usuario` | `perfil_usuario` |
-| 6 | **Animes favoritos** | `/usuarios/<str:nombre>/favoritos/` | `animes_favoritos` | `animes_favoritos` |
-| 7 | **Ranking de accesibilidad** | `/ranking-accesibilidad/` | `ranking_accesibilidad` | `ranking_accesibilidad` |
-| 8 | **Ranking de voluntarios** | `/voluntariado/` | `ranking_voluntarios` | `ranking_voluntarios` |
-| 9 | **Detalle de colaboración** | `/voluntariado/colaboraciones/<int:id>/<str:estado>/` | `detalle_colaboracion` | `detalle_colaboracion` |
-| 10 | **Catálogo de insignias** | `/voluntariado/insignias/` | `catalogo_insignias` | `catalogo_insignias` |
+## 4. Campos de búsqueda avanzada
 
-### Páginas de error personalizadas (`mysite/urls.py`)
+| Modelo | Campo 1 | Campo 2 | Campo 3 |
+|---|---|---|---|
+| Anime | Título | Tipo | Año de estreno |
+| Plataforma | Nombre | Web | Activa |
+| Usuario | Nombre de usuario | Email | Fecha de nacimiento |
+| Valoracion | Usuario | Anime | Puntuación |
+| Insignia | Nombre | Puntos necesarios | Activa |
+| Colaboracion | Título | Tipo | Estado |
 
-- **`400.html`** (`handler400` → `error_400`): Solicitud incorrecta.
-- **`403.html`** (`handler403` → `error_403`): Acceso denegado.
-- **`404.html`** (`handler404` → `error_404`): Página no encontrada.
-- **`500.html`** (`handler500` → `error_500`): Error interno del servidor.
+En total se incluyen seis formularios y dieciocho campos de búsqueda.
 
----
+Todos los campos son opcionales. Si no se introduce ningún filtro, se muestran todos los registros.
 
-## Diseño y Recursos Multimedia (`static/` y `media/`)
+## 5. Validaciones
 
-- **Interfaz oscura accesible (`estilos.css`):** Diseñada con variables CSS personalizadas, rejillas adaptables (`CSS Grid`), tarjetas de presentación y tipografías `Space Grotesk` y `DM Sans`.
-- **Gestión de imágenes (`MEDIA_URL` y `MEDIA_ROOT`):** Configurada en `mysite/settings.py` y servida en desarrollo desde `mysite/urls.py`. Incluye portadas de animes encuadradas sin recortes (`object-fit: contain`), logotipos de plataformas e iconos de insignias procesados con fondo transparente en formato `PNG`.
+### Anime
 
----
+- El título debe tener entre 2 y 150 caracteres cuando se introduce.
+- El tipo debe tener entre 2 y 50 caracteres cuando se introduce.
+- El año de estreno debe ser un número entero comprendido entre 1900 y 2100.
 
-## Instalación y puesta en marcha
+### Plataforma
 
-1. **Activar el entorno virtual:**
-   ```bash
-   source myvenv/bin/activate
-   ```
+- El nombre debe tener entre 2 y 100 caracteres cuando se introduce.
+- La dirección web debe tener un formato URL válido.
+- El estado debe corresponder a una de las opciones disponibles.
 
-2. **Aplicar las migraciones a la base de datos:**
-   ```bash
-   python3 manage.py migrate
-   ```
+### Usuario
 
-3. **Cargar los datos iniciales de prueba (fixture):**
-   ```bash
-   python3 manage.py loaddata datos_iniciales.json
-   ```
+- El nombre de usuario debe tener entre 2 y 50 caracteres cuando se introduce.
+- El correo electrónico debe tener un formato válido.
+- La fecha de nacimiento debe tener un formato válido y no puede ser futura.
 
-4. **Arrancar el servidor de desarrollo:**
-   ```bash
-   python3 manage.py runserver
-   ```
+### Valoracion
 
-5. **Acceder a la aplicación:**
-   - Web pública: `http://127.0.0`
-   - Panel de administración: `http://127.0.0admin/`
+- El usuario seleccionado debe existir en la base de datos.
+- El anime seleccionado debe existir en la base de datos.
+- La puntuación debe ser un número entero entre 1 y 5.
 
----
+### Insignia
 
-## Consultas ORM y SQL RAW
+- El nombre debe tener entre 2 y 100 caracteres cuando se introduce.
+- Los puntos necesarios deben ser un número entero mayor o igual que cero.
+- El estado debe corresponder a una de las opciones disponibles.
 
-Todas las vistas implementan consultas optimizadas mediante el **ORM de Django** (`select_related`, `prefetch_related`, `annotate`, `Count`, `Avg`, objetos `Q` y `distinct`), acompañadas de su consulta equivalente en **SQL RAW** (`Model.objects.raw()`) documentada y comentada dentro de `AniAccess/views.py`.
+### Colaboracion
 
----
+- El título debe tener entre 2 y 150 caracteres cuando se introduce.
+- El tipo debe pertenecer a las opciones definidas en el modelo.
+- El estado debe pertenecer a las opciones definidas en el modelo.
 
-## Templates de Django (actividad de plantillas)
+Los errores se muestran junto al campo correspondiente. Si el formulario no es válido, no se muestran resultados de búsqueda.
 
-### Estructura y herencia
+## 6. Widgets utilizados
 
-- `base.html`: plantilla principal de la aplicación.
-- `navbar.html`: menú de navegación superior.
-- `footer.html`: pie de página.
-- `base.html` incluye el menú y el pie mediante `include`.
-- Todas las páginas heredan de `base.html` mediante `extends`.
-- La plantilla base contiene los bloques `title`, `header` y `content`.
-- Las plantillas de listas utilizan archivos parciales dentro de
-  `templates/AniAccess/includes/` para separar el contenido de los bucles.
-
-### Recursos estáticos
-
-Los recursos se cargan mediante el sistema `static` de Django:
-
-- CSS: `static/AniAccess/css/estilos.css`
-- JavaScript: `static/AniAccess/js/scripts.js`
-- Logotipo: `static/AniAccess/img/logo.svg`
-
-El CSS y JavaScript se cargan desde `base.html`.
-El logotipo se utiliza desde `navbar.html`.
-
-### Template tags utilizados
-
-| Template tag | Ubicación |
+| Widget | Utilización |
 |---|---|
-| extends | Todas las páginas |
-| include | base.html y plantillas parciales de includes/ |
-| block | base.html (title, header y content) |
-| if | catalogo_animes.html, detalle_anime.html y perfil_usuario.html |
-| else | catalogo_animes_bucle_4.html y detalle_anime.html |
-| for | Catálogos, rankings, favoritos y perfiles |
-| empty | Listas de animes, plataformas, insignias y rankings |
-| url | navbar.html y enlaces internos |
-| static | base.html y navbar.html |
-| load | base.html y navbar.html |
+| TextInput | Títulos, nombres y tipos |
+| NumberInput | Año, puntuación y puntos necesarios |
+| URLInput | Dirección web de plataformas |
+| EmailInput | Correo electrónico de usuarios |
+| DateInput | Fecha de nacimiento |
+| Select | Estados, tipos, usuarios y animes |
 
-### Operadores utilizados en los IF
+Se utilizan seis tipos de widgets diferentes en los formularios de búsqueda.
 
-Se utilizan los siguientes operadores:
+## 7. Consultas realizadas
 
-| Operador | Ubicación |
-|---|---|
-| == | includes/catalogo_animes_bucle_4.html |
-| != | includes/catalogo_animes_bucle_4.html |
-| or | includes/catalogo_animes_bucle_4.html |
-| and | includes/catalogo_animes_bucle_4.html |
-| >= | includes/catalogo_animes_bucle_4.html |
-| > | includes/catalogo_animes_bucle_4.html |
+Las consultas utilizan el ORM de Django mediante los métodos:
 
-### Filtros utilizados
+- `all()`: obtener todos los registros.
+- `filter()`: aplicar filtros.
+- `order_by()`: ordenar los resultados.
+- `none()`: devolver un conjunto vacío cuando existen errores.
+- `icontains`: realizar búsquedas parciales sin distinguir mayúsculas y minúsculas.
+- `iexact`: realizar búsquedas exactas sin distinguir mayúsculas y minúsculas.
 
-Se utilizan los siguientes filtros de Django:
+Los filtros se aplican consecutivamente, permitiendo combinar varias condiciones mediante AND.
 
-| Filtro | Ubicación |
-|---|---|
-| date | detalle_colaboracion.html, perfil_usuario.html y otras plantillas |
-| default | detalle_anime_bucle_11.html y detalle_colaboracion.html |
-| yesno | perfil_usuario.html y otras plantillas |
-| floatformat | detalle_anime.html y ranking_accesibilidad.html |
-| truncatewords | catalogo_animes_bucle_4.html y otras plantillas |
-| upper | includes/catalogo_animes_bucle_4.html |
-| lower | perfil_usuario.html |
-| capfirst | includes/catalogo_animes_bucle_4.html |
-| title | includes/catalogo_animes_bucle_4.html |
-| default_if_none | includes/catalogo_animes_bucle_4.html |
-| length | catalogo_animes.html |
-| pluralize | catalogo_animes.html |
+## 8. Imágenes y archivos
 
-### Formato de fechas
+Los resultados permiten visualizar los recursos multimedia asociados a los modelos:
 
-Las fechas se muestran utilizando el filtro `date`:
+- Portadas de Anime.
+- Logotipos de Plataforma.
+- Iconos de Insignia.
+- Archivos adjuntos de Colaboracion.
 
-- `d/m/Y`: día, mes y año.
-- `d/m/Y H:i`: día, mes, año y hora.
+Las imágenes se muestran mediante la propiedad `.url` de los campos ImageField.
 
-También se utilizan los filtros `default` para mostrar textos alternativos
-cuando una fecha no está disponible.
+Los archivos de colaboración se pueden abrir mediante un enlace a su dirección multimedia.
+
+Esta funcionalidad complementa la subida de archivos desarrollada en CRUD_Crear.
+
+## 9. Enlaces de acceso
+
+Es necesario iniciar sesión con un usuario administrador.
+
+- Menú: http://127.0.0.1:8000/crud/leer/
+- Anime: http://127.0.0.1:8000/crud/leer/anime/
+- Plataforma: http://127.0.0.1:8000/crud/leer/plataforma/
+- Usuario: http://127.0.0.1:8000/crud/leer/usuario/
+- Valoración: http://127.0.0.1:8000/crud/leer/valoracion/
+- Insignia: http://127.0.0.1:8000/crud/leer/insignia/
+- Colaboración: http://127.0.0.1:8000/crud/leer/colaboracion/
+
+## 10. Seguridad
+
+Los formularios de búsqueda utilizan el método GET, puesto que no modifican información de la base de datos.
+
+Las vistas están restringidas a usuarios administradores mediante `staff_member_required`.
+
+Las consultas utilizan el ORM de Django.
+
+## 11. Relación con la rúbrica
+
+| Requisito | Puntuación |
+|---|---:|
+| Búsqueda avanzada de Anime | 0,5 |
+| Búsqueda avanzada de Plataforma | 0,5 |
+| Búsqueda avanzada de Usuario | 0,5 |
+| Búsqueda avanzada de Valoracion | 0,5 |
+| Búsqueda avanzada de Insignia | 0,5 |
+| Búsqueda avanzada de Colaboracion | 0,5 |
+| Total de la operación Leer | 3 puntos |
+
+También se incluyen las validaciones, los widgets y la visualización de imágenes y archivos solicitados en el enunciado.
+
+## 12. Conclusión
+
+Esta rama permite consultar los seis modelos mediante búsquedas avanzadas, combinando tres campos por formulario y mostrando los resultados de forma organizada.
+
+La rama funciona de manera independiente y posteriormente se integrará en la rama CRUD junto con las operaciones de creación, actualización y eliminación.

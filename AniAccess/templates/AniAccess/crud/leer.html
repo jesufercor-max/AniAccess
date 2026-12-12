@@ -1,0 +1,291 @@
+{% extends 'AniAccess/base.html' %}
+
+{% block title %}
+    {{ titulo }} - AniAccess
+{% endblock %}
+
+{% block content %}
+
+<h1>{{ titulo }}</h1>
+
+<p>
+    Puedes utilizar uno, dos o los tres campos de búsqueda.
+    Si no introduces ningún dato, se mostrarán todos los registros.
+</p>
+
+<form method="GET" class="crud-formulario" novalidate>
+
+    {{ formulario.non_field_errors }}
+
+    {% for campo in formulario %}
+
+        <div class="crud-campo">
+
+            {{ campo.label_tag }}
+
+            {{ campo }}
+
+            {% for error in campo.errors %}
+                <p class="crud-error">
+                    {{ error }}
+                </p>
+            {% endfor %}
+
+        </div>
+
+    {% endfor %}
+
+    <button type="submit" class="crud-boton">
+        Buscar
+    </button>
+
+    <a href="{{ request.path }}" class="crud-boton">
+        Limpiar filtros
+    </a>
+
+    <a href="{% url 'menu_leer' %}" class="crud-boton">
+        Volver
+    </a>
+
+</form>
+
+{% if formulario.errors %}
+
+    <p class="crud-error">
+        Corrige los errores antes de realizar la búsqueda.
+    </p>
+
+{% else %}
+
+    <h2>Resultados ({{ resultados.count }})</h2>
+
+    <div class="crud-grid">
+
+        {% for objeto in resultados %}
+
+            <article class="crud-tarjeta">
+
+                <!-- ANIME -->
+
+                {% if modelo == 'anime' %}
+
+                    {% if objeto.imagen %}
+                        <img src="{{ objeto.imagen.url }}"
+                             alt="{{ objeto.titulo }}"
+                             class="crud-imagen">
+                    {% endif %}
+
+                    <h2>{{ objeto.titulo }}</h2>
+
+                    <p>
+                        <strong>Título original:</strong>
+                        {{ objeto.titulo_original }}
+                    </p>
+
+                    <p>
+                        <strong>Tipo:</strong>
+                        {{ objeto.tipo }}
+                    </p>
+
+                    <p>
+                        <strong>Año:</strong>
+                        {{ objeto.anio_estreno }}
+                    </p>
+
+                    <p>
+                        <strong>Episodios:</strong>
+                        {{ objeto.num_episodios }}
+                    </p>
+
+                    <p>
+                        <strong>Estado:</strong>
+                        {{ objeto.estado }}
+                    </p>
+
+                    <p>{{ objeto.sinopsis }}</p>
+
+
+                <!-- PLATAFORMA -->
+
+                {% elif modelo == 'plataforma' %}
+
+                    {% if objeto.logo %}
+                        <img src="{{ objeto.logo.url }}"
+                             alt="Logo de {{ objeto.nombre }}"
+                             class="crud-imagen">
+                    {% endif %}
+
+                    <h2>{{ objeto.nombre }}</h2>
+
+                    <p>{{ objeto.descripcion }}</p>
+
+                    <p>
+                        <strong>Web:</strong>
+
+                        <a href="{{ objeto.web }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Visitar plataforma
+                        </a>
+                    </p>
+
+                    <p>
+                        <strong>Activa:</strong>
+                        {{ objeto.activa|yesno:"Sí,No" }}
+                    </p>
+
+
+                <!-- USUARIO -->
+
+                {% elif modelo == 'usuario' %}
+
+                    <h2>{{ objeto.nombre_usuario }}</h2>
+
+                    <p>
+                        <strong>Email:</strong>
+                        {{ objeto.email }}
+                    </p>
+
+                    <p>
+                        <strong>Fecha de nacimiento:</strong>
+                        {{ objeto.fecha_nacimiento|default:"No indicada" }}
+                    </p>
+
+                    <p>
+                        <strong>Fecha de registro:</strong>
+                        {{ objeto.fecha_registro|date:"d/m/Y" }}
+                    </p>
+
+                    <p>
+                        <strong>Activo:</strong>
+                        {{ objeto.activo|yesno:"Sí,No" }}
+                    </p>
+
+
+                <!-- VALORACION -->
+
+                {% elif modelo == 'valoracion' %}
+
+                    <h2>{{ objeto.anime }}</h2>
+
+                    <p>
+                        <strong>Usuario:</strong>
+                        {{ objeto.usuario }}
+                    </p>
+
+                    <p>
+                        <strong>Puntuación:</strong>
+                        {{ objeto.puntuacion }}/5
+                    </p>
+
+                    <p>
+                        <strong>Subtítulos:</strong>
+                        {{ objeto.subtitulos_valoracion }}/5
+                    </p>
+
+                    <p>
+                        <strong>Audio:</strong>
+                        {{ objeto.audio_valoracion }}/5
+                    </p>
+
+                    <p>
+                        <strong>Accesibilidad:</strong>
+                        {{ objeto.accesibilidad_general }}/5
+                    </p>
+
+                    <p>
+                        <strong>Precisión:</strong>
+                        {{ objeto.precision_accesibilidad }}/5
+                    </p>
+
+                    <p>{{ objeto.comentario }}</p>
+
+
+                <!-- INSIGNIA -->
+
+                {% elif modelo == 'insignia' %}
+
+                    {% if objeto.icono %}
+                        <img src="{{ objeto.icono.url }}"
+                             alt="{{ objeto.nombre }}"
+                             class="crud-imagen">
+                    {% endif %}
+
+                    <h2>{{ objeto.nombre }}</h2>
+
+                    <p>{{ objeto.descripcion }}</p>
+
+                    <p>
+                        <strong>Puntos necesarios:</strong>
+                        {{ objeto.puntos_necesarios }}
+                    </p>
+
+                    <p>
+                        <strong>Colaboraciones necesarias:</strong>
+                        {{ objeto.colaboraciones_necesarias }}
+                    </p>
+
+                    <p>
+                        <strong>Activa:</strong>
+                        {{ objeto.activa|yesno:"Sí,No" }}
+                    </p>
+
+
+                <!-- COLABORACION -->
+
+                {% elif modelo == 'colaboracion' %}
+
+                    <h2>{{ objeto.titulo }}</h2>
+
+                    <p>
+                        <strong>Voluntario:</strong>
+                        {{ objeto.voluntario }}
+                    </p>
+
+                    <p>
+                        <strong>Tipo:</strong>
+                        {{ objeto.get_tipo_display }}
+                    </p>
+
+                    <p>
+                        <strong>Estado:</strong>
+                        {{ objeto.estado }}
+                    </p>
+
+                    <p>
+                        <strong>Puntos obtenidos:</strong>
+                        {{ objeto.puntos_obtenidos }}
+                    </p>
+
+                    <p>{{ objeto.descripcion }}</p>
+
+                    {% if objeto.archivo_entrega %}
+
+                        <a href="{{ objeto.archivo_entrega.url }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="crud-boton">
+                            Ver archivo
+                        </a>
+
+                    {% else %}
+
+                        <p>No hay archivo adjunto.</p>
+
+                    {% endif %}
+
+                {% endif %}
+
+            </article>
+
+        {% empty %}
+
+            <p>No se han encontrado resultados.</p>
+
+        {% endfor %}
+
+    </div>
+
+{% endif %}
+
+{% endblock %}

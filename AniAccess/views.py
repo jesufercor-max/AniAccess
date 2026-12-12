@@ -1,11 +1,22 @@
 from django.shortcuts import render, get_object_or_404
 from django.db.models import Q, Count, Avg
+from django.contrib.admin.views.decorators import staff_member_required
+
 from .models import (
     Anime, Plataforma, Disponibilidad, Accesibilidad,
     TipoDiscapacidad, Idioma, Usuario, PerfilAccesibilidad,
     Valoracion, Voluntario, Colaboracion, Insignia
 )
 
+
+from .forms import (
+    BuscarAnimeForm,
+    BuscarPlataformaForm,
+    BuscarUsuarioForm,
+    BuscarValoracionForm,
+    BuscarInsigniaForm,
+    BuscarColaboracionForm
+)
 
 # Index
 def index(request):
@@ -236,3 +247,233 @@ def error_404(request, exception):
 
 def error_500(request):
     return render(request, 'AniAccess/500.html', status=500)
+
+# ==========================================
+# CRUD - LEER
+# ==========================================
+
+@staff_member_required
+def menu_leer(request):
+    return render(request, 'AniAccess/crud/menu_leer.html')
+
+@staff_member_required
+def buscar_animes(request):
+
+    formulario = BuscarAnimeForm(request.GET)
+
+    resultados = Anime.objects.all().order_by('titulo')
+
+    if formulario.is_valid():
+
+        titulo = formulario.cleaned_data['titulo']
+        tipo = formulario.cleaned_data['tipo']
+        anio = formulario.cleaned_data['anio_estreno']
+
+        if titulo:
+            resultados = resultados.filter(
+                titulo__icontains=titulo
+            )
+
+        if tipo:
+            resultados = resultados.filter(
+                tipo__icontains=tipo
+            )
+
+        if anio is not None:
+            resultados = resultados.filter(
+                anio_estreno=anio
+            )
+
+    else:
+        resultados = Anime.objects.none()
+
+    return render(request, 'AniAccess/crud/leer.html', {
+        'formulario': formulario,
+        'resultados': resultados,
+        'titulo': 'Buscar animes',
+        'modelo': 'anime'
+    })
+
+@staff_member_required
+def buscar_plataformas(request):
+
+    formulario = BuscarPlataformaForm(request.GET)
+
+    resultados = Plataforma.objects.all().order_by('nombre')
+
+    if formulario.is_valid():
+
+        nombre = formulario.cleaned_data['nombre']
+        web = formulario.cleaned_data['web']
+        activa = formulario.cleaned_data['activa']
+
+        if nombre:
+            resultados = resultados.filter(
+                nombre__icontains=nombre
+            )
+
+        if web:
+            resultados = resultados.filter(
+                web__icontains=web
+            )
+
+        if activa == 'True':
+            resultados = resultados.filter(activa=True)
+
+        elif activa == 'False':
+            resultados = resultados.filter(activa=False)
+
+    else:
+        resultados = Plataforma.objects.none()
+
+    return render(request, 'AniAccess/crud/leer.html', {
+        'formulario': formulario,
+        'resultados': resultados,
+        'titulo': 'Buscar plataformas',
+        'modelo': 'plataforma'
+    })
+
+@staff_member_required
+def buscar_usuarios(request):
+
+    formulario = BuscarUsuarioForm(request.GET)
+
+    resultados = Usuario.objects.all().order_by('nombre_usuario')
+
+    if formulario.is_valid():
+
+        nombre = formulario.cleaned_data['nombre_usuario']
+        email = formulario.cleaned_data['email']
+        fecha = formulario.cleaned_data['fecha_nacimiento']
+
+        if nombre:
+            resultados = resultados.filter(
+                nombre_usuario__icontains=nombre
+            )
+
+        if email:
+            resultados = resultados.filter(
+                email__iexact=email
+            )
+
+        if fecha:
+            resultados = resultados.filter(
+                fecha_nacimiento=fecha
+            )
+
+    else:
+        resultados = Usuario.objects.none()
+
+    return render(request, 'AniAccess/crud/leer.html', {
+        'formulario': formulario,
+        'resultados': resultados,
+        'titulo': 'Buscar usuarios',
+        'modelo': 'usuario'
+    })
+
+@staff_member_required
+def buscar_valoraciones(request):
+
+    formulario = BuscarValoracionForm(request.GET)
+
+    resultados = Valoracion.objects.all().order_by('-fecha')
+
+    if formulario.is_valid():
+
+        usuario = formulario.cleaned_data['usuario']
+        anime = formulario.cleaned_data['anime']
+        puntuacion = formulario.cleaned_data['puntuacion']
+
+        if usuario:
+            resultados = resultados.filter(usuario=usuario)
+
+        if anime:
+            resultados = resultados.filter(anime=anime)
+
+        if puntuacion is not None:
+            resultados = resultados.filter(
+                puntuacion=puntuacion
+            )
+
+    else:
+        resultados = Valoracion.objects.none()
+
+    return render(request, 'AniAccess/crud/leer.html', {
+        'formulario': formulario,
+        'resultados': resultados,
+        'titulo': 'Buscar valoraciones',
+        'modelo': 'valoracion'
+    })
+
+@staff_member_required
+def buscar_insignias(request):
+
+    formulario = BuscarInsigniaForm(request.GET)
+
+    resultados = Insignia.objects.all().order_by('nombre')
+
+    if formulario.is_valid():
+
+        nombre = formulario.cleaned_data['nombre']
+        puntos = formulario.cleaned_data['puntos_necesarios']
+        activa = formulario.cleaned_data['activa']
+
+        if nombre:
+            resultados = resultados.filter(
+                nombre__icontains=nombre
+            )
+
+        if puntos is not None:
+            resultados = resultados.filter(
+                puntos_necesarios=puntos
+            )
+
+        if activa == 'True':
+            resultados = resultados.filter(activa=True)
+
+        elif activa == 'False':
+            resultados = resultados.filter(activa=False)
+
+    else:
+        resultados = Insignia.objects.none()
+
+    return render(request, 'AniAccess/crud/leer.html', {
+        'formulario': formulario,
+        'resultados': resultados,
+        'titulo': 'Buscar insignias',
+        'modelo': 'insignia'
+    })
+
+@staff_member_required
+def buscar_colaboraciones(request):
+
+    formulario = BuscarColaboracionForm(request.GET)
+
+    resultados = Colaboracion.objects.all().order_by('-fecha_creacion')
+
+    if formulario.is_valid():
+
+        titulo = formulario.cleaned_data['titulo']
+        tipo = formulario.cleaned_data['tipo']
+        estado = formulario.cleaned_data['estado']
+
+        if titulo:
+            resultados = resultados.filter(
+                titulo__icontains=titulo
+            )
+
+        if tipo:
+            resultados = resultados.filter(tipo=tipo)
+
+        if estado:
+            resultados = resultados.filter(estado=estado)
+
+    else:
+        resultados = Colaboracion.objects.none()
+
+    return render(request, 'AniAccess/crud/leer.html', {
+        'formulario': formulario,
+        'resultados': resultados,
+        'titulo': 'Buscar colaboraciones',
+        'modelo': 'colaboracion'
+    })
