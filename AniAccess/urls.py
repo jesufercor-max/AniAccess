@@ -13,4 +13,97 @@ urlpatterns = [
     path('voluntariado/', views.ranking_voluntarios, name='ranking_voluntarios'),
     path('voluntariado/insignias/', views.catalogo_insignias, name='catalogo_insignias'),
     path('voluntariado/colaboraciones/<int:id>/<str:estado>/', views.detalle_colaboracion, name='detalle_colaboracion'),
+# ==========================================
+# CRUD - ACTUALIZAR
+# ==========================================
+
+path(
+    'crud/actualizar/',
+    views.menu_actualizar,
+    name='menu_actualizar'
+),
+
+# ANIME
+
+path(
+    'crud/actualizar/anime/',
+    views.listado_actualizar_animes,
+    name='listado_actualizar_animes'
+),
+
+path(
+    'crud/actualizar/anime/<int:id>/',
+    views.actualizar_anime,
+    name='actualizar_anime'
+),
+
+# PLATAFORMA
+
+path(
+    'crud/actualizar/plataforma/',
+    views.listado_actualizar_plataformas,
+    name='listado_actualizar_plataformas'
+),
+
+path(
+    'crud/actualizar/plataforma/<int:id>/',
+    views.actualizar_plataforma,
+    name='actualizar_plataforma'
+),
+
+# USUARIO
+
+path(
+    'crud/actualizar/usuario/',
+    views.listado_actualizar_usuarios,
+    name='listado_actualizar_usuarios'
+),
+
+path(
+    'crud/actualizar/usuario/<int:id>/',
+    views.actualizar_usuario,
+    name='actualizar_usuario'
+),
+
+# VALORACION
+
+path(
+    'crud/actualizar/valoracion/',
+    views.listado_actualizar_valoraciones,
+    name='listado_actualizar_valoraciones'
+),
+
+path(
+    'crud/actualizar/valoracion/<int:id>/',
+    views.actualizar_valoracion,
+    name='actualizar_valoracion'
+),
+
+# INSIGNIA
+
+path(
+    'crud/actualizar/insignia/',
+    views.listado_actualizar_insignias,
+    name='listado_actualizar_insignias'
+),
+
+path(
+    'crud/actualizar/insignia/<int:id>/',
+    views.actualizar_insignia,
+    name='actualizar_insignia'
+),
+
+# COLABORACION
+
+path(
+    'crud/actualizar/colaboracion/',
+    views.listado_actualizar_colaboraciones,
+    name='listado_actualizar_colaboraciones'
+),
+
+path(
+    'crud/actualizar/colaboracion/<int:id>/',
+    views.actualizar_colaboracion,
+    name='actualizar_colaboracion'
+),
 ]

@@ -1,0 +1,83 @@
+{% extends 'AniAccess/base.html' %}
+
+{% block title %}
+    Actualizar registros - AniAccess
+{% endblock %}
+
+{% block content %}
+
+<h1>Actualizar registros</h1>
+
+<p>Selecciona el modelo que deseas modificar.</p>
+
+<div class="crud-grid">
+
+    <article class="crud-tarjeta">
+        <h2>Anime</h2>
+
+        <p>Modificar los animes del catálogo.</p>
+
+        <a href="{% url 'listado_actualizar_animes' %}"
+           class="crud-boton">
+            Actualizar animes
+        </a>
+    </article>
+
+    <article class="crud-tarjeta">
+        <h2>Plataforma</h2>
+
+        <p>Modificar las plataformas de streaming.</p>
+
+        <a href="{% url 'listado_actualizar_plataformas' %}"
+           class="crud-boton">
+            Actualizar plataformas
+        </a>
+    </article>
+
+    <article class="crud-tarjeta">
+        <h2>Usuario</h2>
+
+        <p>Modificar los datos de los usuarios.</p>
+
+        <a href="{% url 'listado_actualizar_usuarios' %}"
+           class="crud-boton">
+            Actualizar usuarios
+        </a>
+    </article>
+
+    <article class="crud-tarjeta">
+        <h2>Valoración</h2>
+
+        <p>Modificar las valoraciones de accesibilidad.</p>
+
+        <a href="{% url 'listado_actualizar_valoraciones' %}"
+           class="crud-boton">
+            Actualizar valoraciones
+        </a>
+    </article>
+
+    <article class="crud-tarjeta">
+        <h2>Insignia</h2>
+
+        <p>Modificar las recompensas disponibles.</p>
+
+        <a href="{% url 'listado_actualizar_insignias' %}"
+           class="crud-boton">
+            Actualizar insignias
+        </a>
+    </article>
+
+    <article class="crud-tarjeta">
+        <h2>Colaboración</h2>
+
+        <p>Modificar los trabajos de los voluntarios.</p>
+
+        <a href="{% url 'listado_actualizar_colaboraciones' %}"
+           class="crud-boton">
+            Actualizar colaboraciones
+        </a>
+    </article>
+
+</div>
+
+{% endblock %}

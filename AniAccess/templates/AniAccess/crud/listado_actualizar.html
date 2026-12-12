@@ -1,0 +1,151 @@
+{% extends 'AniAccess/base.html' %}
+
+{% block title %}
+    {{ titulo }} - AniAccess
+{% endblock %}
+
+{% block content %}
+
+<h1>{{ titulo }}</h1>
+
+<p>Selecciona el registro que deseas modificar.</p>
+
+{% for mensaje in messages %}
+
+    <p class="crud-exito" role="status">
+        {{ mensaje }}
+    </p>
+
+{% endfor %}
+
+<a href="{% url 'menu_actualizar' %}" class="crud-boton">
+    Volver
+</a>
+
+<h2>Registros disponibles ({{ resultados.count }})</h2>
+
+<div class="crud-grid">
+
+    {% for objeto in resultados %}
+
+        <article class="crud-tarjeta">
+
+            <!-- ANIME -->
+
+            {% if modelo == 'anime' %}
+
+                {% if objeto.imagen %}
+
+                    <img src="{{ objeto.imagen.url }}"
+                         alt="{{ objeto.titulo }}"
+                         class="crud-imagen">
+
+                {% endif %}
+
+                <h2>{{ objeto.titulo }}</h2>
+
+                <p>Año: {{ objeto.anio_estreno }}</p>
+
+                <p>Estado: {{ objeto.estado }}</p>
+
+
+            <!-- PLATAFORMA -->
+
+            {% elif modelo == 'plataforma' %}
+
+                {% if objeto.logo %}
+
+                    <img src="{{ objeto.logo.url }}"
+                         alt="{{ objeto.nombre }}"
+                         class="crud-imagen">
+
+                {% endif %}
+
+                <h2>{{ objeto.nombre }}</h2>
+
+                <p>{{ objeto.web }}</p>
+
+                <p>Activa: {{ objeto.activa|yesno:"Sí,No" }}</p>
+
+
+            <!-- USUARIO -->
+
+            {% elif modelo == 'usuario' %}
+
+                <h2>{{ objeto.nombre_usuario }}</h2>
+
+                <p>{{ objeto.email }}</p>
+
+                <p>Activo: {{ objeto.activo|yesno:"Sí,No" }}</p>
+
+
+            <!-- VALORACION -->
+
+            {% elif modelo == 'valoracion' %}
+
+                <h2>{{ objeto.anime }}</h2>
+
+                <p>Usuario: {{ objeto.usuario }}</p>
+
+                <p>Puntuación: {{ objeto.puntuacion }}/5</p>
+
+
+            <!-- INSIGNIA -->
+
+            {% elif modelo == 'insignia' %}
+
+                {% if objeto.icono %}
+
+                    <img src="{{ objeto.icono.url }}"
+                         alt="{{ objeto.nombre }}"
+                         class="crud-imagen">
+
+                {% endif %}
+
+                <h2>{{ objeto.nombre }}</h2>
+
+                <p>Puntos: {{ objeto.puntos_necesarios }}</p>
+
+
+            <!-- COLABORACION -->
+
+            {% elif modelo == 'colaboracion' %}
+
+                <h2>{{ objeto.titulo }}</h2>
+
+                <p>Voluntario: {{ objeto.voluntario }}</p>
+
+                <p>Estado: {{ objeto.estado }}</p>
+
+                {% if objeto.archivo_entrega %}
+
+                    <p>
+                        <a href="{{ objeto.archivo_entrega.url }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Ver archivo actual
+                        </a>
+                    </p>
+
+                {% endif %}
+
+            {% endif %}
+
+            <p>ID: {{ objeto.id }}</p>
+
+            <a href="{% url url_actualizar objeto.id %}"
+               class="crud-boton">
+                Actualizar
+            </a>
+
+        </article>
+
+    {% empty %}
+
+        <p>No hay registros disponibles.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

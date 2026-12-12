@@ -1,11 +1,21 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Q, Count, Avg
+from django.contrib import messages
+from django.contrib.admin.views.decorators import staff_member_required
 from .models import (
     Anime, Plataforma, Disponibilidad, Accesibilidad,
     TipoDiscapacidad, Idioma, Usuario, PerfilAccesibilidad,
     Valoracion, Voluntario, Colaboracion, Insignia
 )
 
+from .forms import (
+    ActualizarAnimeForm,
+    ActualizarPlataformaForm,
+    ActualizarUsuarioForm,
+    ActualizarValoracionForm,
+    ActualizarInsigniaForm,
+    ActualizarColaboracionForm
+)
 
 # Index
 def index(request):
@@ -236,3 +246,331 @@ def error_404(request, exception):
 
 def error_500(request):
     return render(request, 'AniAccess/500.html', status=500)
+
+# ==========================================
+# CRUD - ACTUALIZAR
+# ==========================================
+
+@staff_member_required
+def menu_actualizar(request):
+
+    return render(
+        request,
+        'AniAccess/crud/menu_actualizar.html'
+    )
+
+# LISTADO DE ANIMES PARA ACTUALIZAR
+
+@staff_member_required
+def listado_actualizar_animes(request):
+
+    resultados = Anime.objects.all().order_by('titulo')
+
+    return render(request, 'AniAccess/crud/listado_actualizar.html', {
+        'resultados': resultados,
+        'titulo': 'Seleccionar anime para actualizar',
+        'modelo': 'anime',
+        'url_actualizar': 'actualizar_anime'
+    })
+
+
+# ACTUALIZAR ANIME
+
+@staff_member_required
+def actualizar_anime(request, id):
+
+    anime = get_object_or_404(Anime, id=id)
+
+    if request.method == 'POST':
+
+        formulario = ActualizarAnimeForm(
+            request.POST,
+            request.FILES,
+            instance=anime
+        )
+
+        if formulario.is_valid():
+
+            formulario.save()
+
+            messages.success(
+                request,
+                "Anime actualizado correctamente."
+            )
+
+            return redirect('listado_actualizar_animes')
+
+    else:
+
+        formulario = ActualizarAnimeForm(instance=anime)
+
+    return render(request, 'AniAccess/crud/actualizar.html', {
+        'formulario': formulario,
+        'objeto': anime,
+        'titulo': 'Actualizar anime',
+        'modelo': 'anime',
+        'url_volver': 'listado_actualizar_animes'
+    })
+
+# LISTADO DE PLATAFORMAS PARA ACTUALIZAR
+
+@staff_member_required
+def listado_actualizar_plataformas(request):
+
+    resultados = Plataforma.objects.all().order_by('nombre')
+
+    return render(request, 'AniAccess/crud/listado_actualizar.html', {
+        'resultados': resultados,
+        'titulo': 'Seleccionar plataforma para actualizar',
+        'modelo': 'plataforma',
+        'url_actualizar': 'actualizar_plataforma'
+    })
+
+
+# ACTUALIZAR PLATAFORMA
+
+@staff_member_required
+def actualizar_plataforma(request, id):
+
+    plataforma = get_object_or_404(Plataforma, id=id)
+
+    if request.method == 'POST':
+
+        formulario = ActualizarPlataformaForm(
+            request.POST,
+            request.FILES,
+            instance=plataforma
+        )
+
+        if formulario.is_valid():
+
+            formulario.save()
+
+            messages.success(
+                request,
+                "Plataforma actualizada correctamente."
+            )
+
+            return redirect('listado_actualizar_plataformas')
+
+    else:
+
+        formulario = ActualizarPlataformaForm(instance=plataforma)
+
+    return render(request, 'AniAccess/crud/actualizar.html', {
+        'formulario': formulario,
+        'objeto': plataforma,
+        'titulo': 'Actualizar plataforma',
+        'modelo': 'plataforma',
+        'url_volver': 'listado_actualizar_plataformas'
+    })
+
+# LISTADO DE USUARIOS PARA ACTUALIZAR
+
+@staff_member_required
+def listado_actualizar_usuarios(request):
+
+    resultados = Usuario.objects.all().order_by('nombre_usuario')
+
+    return render(request, 'AniAccess/crud/listado_actualizar.html', {
+        'resultados': resultados,
+        'titulo': 'Seleccionar usuario para actualizar',
+        'modelo': 'usuario',
+        'url_actualizar': 'actualizar_usuario'
+    })
+
+
+# ACTUALIZAR USUARIO
+
+@staff_member_required
+def actualizar_usuario(request, id):
+
+    usuario = get_object_or_404(Usuario, id=id)
+
+    if request.method == 'POST':
+
+        formulario = ActualizarUsuarioForm(
+            request.POST,
+            instance=usuario
+        )
+
+        if formulario.is_valid():
+
+            formulario.save()
+
+            messages.success(
+                request,
+                "Usuario actualizado correctamente."
+            )
+
+            return redirect('listado_actualizar_usuarios')
+
+    else:
+
+        formulario = ActualizarUsuarioForm(instance=usuario)
+
+    return render(request, 'AniAccess/crud/actualizar.html', {
+        'formulario': formulario,
+        'objeto': usuario,
+        'titulo': 'Actualizar usuario',
+        'modelo': 'usuario',
+        'url_volver': 'listado_actualizar_usuarios'
+    })
+
+# LISTADO DE VALORACIONES PARA ACTUALIZAR
+
+@staff_member_required
+def listado_actualizar_valoraciones(request):
+
+    resultados = Valoracion.objects.all().order_by('-fecha')
+
+    return render(request, 'AniAccess/crud/listado_actualizar.html', {
+        'resultados': resultados,
+        'titulo': 'Seleccionar valoración para actualizar',
+        'modelo': 'valoracion',
+        'url_actualizar': 'actualizar_valoracion'
+    })
+
+
+# ACTUALIZAR VALORACION
+
+@staff_member_required
+def actualizar_valoracion(request, id):
+
+    valoracion = get_object_or_404(Valoracion, id=id)
+
+    if request.method == 'POST':
+
+        formulario = ActualizarValoracionForm(
+            request.POST,
+            instance=valoracion
+        )
+
+        if formulario.is_valid():
+
+            formulario.save()
+
+            messages.success(
+                request,
+                "Valoración actualizada correctamente."
+            )
+
+            return redirect('listado_actualizar_valoraciones')
+
+    else:
+
+        formulario = ActualizarValoracionForm(instance=valoracion)
+
+    return render(request, 'AniAccess/crud/actualizar.html', {
+        'formulario': formulario,
+        'objeto': valoracion,
+        'titulo': 'Actualizar valoración',
+        'modelo': 'valoracion',
+        'url_volver': 'listado_actualizar_valoraciones'
+    })
+
+# LISTADO DE INSIGNIAS PARA ACTUALIZAR
+
+@staff_member_required
+def listado_actualizar_insignias(request):
+
+    resultados = Insignia.objects.all().order_by('nombre')
+
+    return render(request, 'AniAccess/crud/listado_actualizar.html', {
+        'resultados': resultados,
+        'titulo': 'Seleccionar insignia para actualizar',
+        'modelo': 'insignia',
+        'url_actualizar': 'actualizar_insignia'
+    })
+
+
+# ACTUALIZAR INSIGNIA
+
+@staff_member_required
+def actualizar_insignia(request, id):
+
+    insignia = get_object_or_404(Insignia, id=id)
+
+    if request.method == 'POST':
+
+        formulario = ActualizarInsigniaForm(
+            request.POST,
+            request.FILES,
+            instance=insignia
+        )
+
+        if formulario.is_valid():
+
+            formulario.save()
+
+            messages.success(
+                request,
+                "Insignia actualizada correctamente."
+            )
+
+            return redirect('listado_actualizar_insignias')
+
+    else:
+
+        formulario = ActualizarInsigniaForm(instance=insignia)
+
+    return render(request, 'AniAccess/crud/actualizar.html', {
+        'formulario': formulario,
+        'objeto': insignia,
+        'titulo': 'Actualizar insignia',
+        'modelo': 'insignia',
+        'url_volver': 'listado_actualizar_insignias'
+    })
+
+# LISTADO DE COLABORACIONES PARA ACTUALIZAR
+
+@staff_member_required
+def listado_actualizar_colaboraciones(request):
+
+    resultados = Colaboracion.objects.all().order_by('-fecha_creacion')
+
+    return render(request, 'AniAccess/crud/listado_actualizar.html', {
+        'resultados': resultados,
+        'titulo': 'Seleccionar colaboración para actualizar',
+        'modelo': 'colaboracion',
+        'url_actualizar': 'actualizar_colaboracion'
+    })
+
+
+# ACTUALIZAR COLABORACION
+
+@staff_member_required
+def actualizar_colaboracion(request, id):
+
+    colaboracion = get_object_or_404(Colaboracion, id=id)
+
+    if request.method == 'POST':
+
+        formulario = ActualizarColaboracionForm(
+            request.POST,
+            request.FILES,
+            instance=colaboracion
+        )
+
+        if formulario.is_valid():
+
+            formulario.save()
+
+            messages.success(
+                request,
+                "Colaboración actualizada correctamente."
+            )
+
+            return redirect('listado_actualizar_colaboraciones')
+
+    else:
+
+        formulario = ActualizarColaboracionForm(instance=colaboracion)
+
+    return render(request, 'AniAccess/crud/actualizar.html', {
+        'formulario': formulario,
+        'objeto': colaboracion,
+        'titulo': 'Actualizar colaboración',
+        'modelo': 'colaboracion',
+        'url_volver': 'listado_actualizar_colaboraciones'
+    })
