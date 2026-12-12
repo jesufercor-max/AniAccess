@@ -1,0 +1,70 @@
+{% extends 'AniAccess/base.html' %}
+
+{% block title %}
+    {{ titulo }} - AniAccess
+{% endblock %}
+
+{% block content %}
+
+<section class="crud-contenedor">
+
+    <h1>{{ titulo }}</h1>
+
+    {% for mensaje in messages %}
+        <p class="crud-exito" role="status">
+            {{ mensaje }}
+        </p>
+    {% endfor %}
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="crud-formulario"
+          novalidate>
+
+        {% csrf_token %}
+
+        {{ formulario.non_field_errors }}
+
+        {% if formulario.errors and formulario.is_multipart %}
+    <p class="crud-aviso">
+        Revisa los errores del formulario.
+        Si habías seleccionado una imagen o archivo,
+        debes volver a seleccionarlo antes de guardar.
+    </p>
+{% endif %}
+
+        {% for campo in formulario %}
+
+            <div class="crud-campo">
+
+                {{ campo.label_tag }}
+
+                {{ campo }}
+
+                {% if campo.help_text %}
+                    <small>{{ campo.help_text }}</small>
+                {% endif %}
+
+                {% for error in campo.errors %}
+                    <p class="crud-error">
+                        {{ error }}
+                    </p>
+                {% endfor %}
+
+            </div>
+
+        {% endfor %}
+
+        <button type="submit" class="crud-boton">
+            Guardar
+        </button>
+
+        <a href="{% url 'menu_crear' %}" class="crud-boton">
+            Volver
+        </a>
+
+    </form>
+
+</section>
+
+{% endblock %}

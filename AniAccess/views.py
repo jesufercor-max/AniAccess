@@ -1,11 +1,23 @@
 from django.shortcuts import render, get_object_or_404
 from django.db.models import Q, Count, Avg
+from django.shortcuts import redirect
+from django.contrib import messages
+from django.contrib.admin.views.decorators import staff_member_required
+
 from .models import (
     Anime, Plataforma, Disponibilidad, Accesibilidad,
     TipoDiscapacidad, Idioma, Usuario, PerfilAccesibilidad,
     Valoracion, Voluntario, Colaboracion, Insignia
 )
 
+from .forms import (
+    AnimeForm,
+    PlataformaForm,
+    UsuarioForm,
+    ValoracionForm,
+    InsigniaForm,
+    ColaboracionForm
+)
 
 # Index
 def index(request):
@@ -236,3 +248,137 @@ def error_404(request, exception):
 
 def error_500(request):
     return render(request, 'AniAccess/500.html', status=500)
+
+# ==========================================
+# CRUD - CREAR
+# ==========================================
+
+@staff_member_required
+def menu_crear(request):
+    return render(request, 'AniAccess/crud/menu_crear.html')
+
+@staff_member_required
+def crear_anime(request):
+
+    if request.method == 'POST':
+        formulario = AnimeForm(request.POST, request.FILES)
+
+        if formulario.is_valid():
+            formulario.save()
+
+            messages.success(request, "Anime creado correctamente.")
+
+            return redirect('crear_anime')
+
+    else:
+        formulario = AnimeForm()
+
+    return render(request, 'AniAccess/crud/crear.html', {
+        'formulario': formulario,
+        'titulo': 'Crear anime'
+    })
+
+@staff_member_required
+def crear_plataforma(request):
+
+    if request.method == 'POST':
+        formulario = PlataformaForm(request.POST, request.FILES)
+
+        if formulario.is_valid():
+            formulario.save()
+
+            messages.success(request, "Plataforma creada correctamente.")
+
+            return redirect('crear_plataforma')
+
+    else:
+        formulario = PlataformaForm()
+
+    return render(request, 'AniAccess/crud/crear.html', {
+        'formulario': formulario,
+        'titulo': 'Crear plataforma'
+    })
+
+@staff_member_required
+def crear_usuario(request):
+
+    if request.method == 'POST':
+        formulario = UsuarioForm(request.POST)
+
+        if formulario.is_valid():
+            formulario.save()
+
+            messages.success(request, "Usuario creado correctamente.")
+
+            return redirect('crear_usuario')
+
+    else:
+        formulario = UsuarioForm()
+
+    return render(request, 'AniAccess/crud/crear.html', {
+        'formulario': formulario,
+        'titulo': 'Crear usuario'
+    })
+
+@staff_member_required
+def crear_valoracion(request):
+
+    if request.method == 'POST':
+        formulario = ValoracionForm(request.POST)
+
+        if formulario.is_valid():
+            formulario.save()
+
+            messages.success(request, "Valoración creada correctamente.")
+
+            return redirect('crear_valoracion')
+
+    else:
+        formulario = ValoracionForm()
+
+    return render(request, 'AniAccess/crud/crear.html', {
+        'formulario': formulario,
+        'titulo': 'Crear valoración'
+    })
+
+@staff_member_required
+def crear_insignia(request):
+
+    if request.method == 'POST':
+        formulario = InsigniaForm(request.POST, request.FILES)
+
+        if formulario.is_valid():
+            formulario.save()
+
+            messages.success(request, "Insignia creada correctamente.")
+
+            return redirect('crear_insignia')
+
+    else:
+        formulario = InsigniaForm()
+
+    return render(request, 'AniAccess/crud/crear.html', {
+        'formulario': formulario,
+        'titulo': 'Crear insignia'
+    })
+
+@staff_member_required
+def crear_colaboracion(request):
+
+    if request.method == 'POST':
+        formulario = ColaboracionForm(request.POST, request.FILES)
+
+        if formulario.is_valid():
+            formulario.save()
+
+            messages.success(request, "Colaboración creada correctamente.")
+
+            return redirect('crear_colaboracion')
+
+    else:
+        formulario = ColaboracionForm()
+
+    return render(request, 'AniAccess/crud/crear.html', {
+        'formulario': formulario,
+        'titulo': 'Crear colaboración'
+    })

@@ -1,0 +1,65 @@
+{% extends 'AniAccess/base.html' %}
+
+{% block title %}
+    Crear registros - AniAccess
+{% endblock %}
+
+{% block content %}
+
+<h1>Gestión de AniAccess</h1>
+
+<p>Selecciona el modelo en el que deseas crear un registro.</p>
+
+<div class="crud-grid">
+
+    <article class="crud-tarjeta">
+        <h2>Anime</h2>
+        <p>Añadir un anime al catálogo.</p>
+        <a href="{% url 'crear_anime' %}" class="crud-boton">
+            Crear anime
+        </a>
+    </article>
+
+    <article class="crud-tarjeta">
+        <h2>Plataforma</h2>
+        <p>Registrar una plataforma de streaming.</p>
+        <a href="{% url 'crear_plataforma' %}" class="crud-boton">
+            Crear plataforma
+        </a>
+    </article>
+
+    <article class="crud-tarjeta">
+        <h2>Usuario</h2>
+        <p>Registrar un nuevo usuario.</p>
+        <a href="{% url 'crear_usuario' %}" class="crud-boton">
+            Crear usuario
+        </a>
+    </article>
+
+    <article class="crud-tarjeta">
+        <h2>Valoración</h2>
+        <p>Añadir una valoración de accesibilidad.</p>
+        <a href="{% url 'crear_valoracion' %}" class="crud-boton">
+            Crear valoración
+        </a>
+    </article>
+
+    <article class="crud-tarjeta">
+        <h2>Insignia</h2>
+        <p>Crear una recompensa para los voluntarios.</p>
+        <a href="{% url 'crear_insignia' %}" class="crud-boton">
+            Crear insignia
+        </a>
+    </article>
+
+    <article class="crud-tarjeta">
+        <h2>Colaboración</h2>
+        <p>Registrar una colaboración de accesibilidad.</p>
+        <a href="{% url 'crear_colaboracion' %}" class="crud-boton">
+            Crear colaboración
+        </a>
+    </article>
+
+</div>
+
+{% endblock %}

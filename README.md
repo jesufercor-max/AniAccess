@@ -1,227 +1,153 @@
-# AniAccess — Plataforma de Anime Accesible
+# AniAccess – CRUD Crear
 
-**AniAccess** es una aplicación web desarrollada con **Django** cuyo objetivo es facilitar el acceso al anime a personas con distintas necesidades de accesibilidad (auditiva, visual o fotosensible), conectando información sobre catálogos, plataformas de streaming, valoraciones de la comunidad y un sistema de voluntariado colaborativo.
+## Autor
 
----
+Jesús Fernández  
+2.º DAW – IES Polígono Sur  
+Curso 2026/2027
 
-## Estructura del proyecto
+## 1. Descripción
 
-```text
-AniAccess/
-├── AniAccess/
-│   ├── fixtures/
-│   │   └── datos_iniciales.json
-│   ├── migrations/
-│   ├── static/
-│   │   └── AniAccess/
-│   │       ├── css/
-│   │       │   └── estilos.css
-│   │       ├── js/
-│   │       │   └── scripts.js
-│   │       └── img/
-│   │           └── logo.svg
-│   ├── templates/
-│   │   └── AniAccess/
-│   │       ├── base.html
-│   │       ├── navbar.html
-│   │       ├── footer.html
-│   │       ├── includes/
-│   │       │   └── (plantillas parciales para los bucles)
-│   │       ├── index.html
-│   │       ├── catalogo_animes.html
-│   │       ├── detalle_anime.html
-│   │       ├── comparador_plataformas.html
-│   │       ├── buscador_accesibilidad.html
-│   │       ├── perfil_usuario.html
-│   │       ├── animes_favoritos.html
-│   │       ├── ranking_accesibilidad.html
-│   │       ├── ranking_voluntarios.html
-│   │       ├── detalle_colaboracion.html
-│   │       ├── catalogo_insignias.html
-│   │       ├── 400.html
-│   │       ├── 403.html
-│   │       ├── 404.html
-│   │       └── 500.html
-│   ├── admin.py
-│   ├── models.py
-│   ├── urls.py
-│   └── views.py
-├── media/
-│   ├── animes/
-│   ├── plataformas/
-│   └── insignias/
-├── mysite/
-│   ├── settings.py
-│   └── urls.py
-├── db.sqlite3
-├── manage.py
-└── README.md
-```
+En esta rama se desarrolla la operación de creación del CRUD de seis modelos de AniAccess mediante formularios de Django.
 
----
+Los formularios permiten introducir información, validar los datos y guardar nuevos registros en la base de datos.
 
-## Modelos de datos (`AniAccess/models.py`)
+## 2. Modelos utilizados
 
-El sistema se apoya en **12 modelos relacionales** registrados en `AniAccess/admin.py`:
+- Anime.
+- Plataforma.
+- Usuario.
+- Valoracion.
+- Insignia.
+- Colaboracion.
 
-1. **`Anime`**: Información general de cada obra (`titulo`, `titulo_original`, `sinopsis`, `anio_estreno`, `num_episodios`, `tipo`, `estado`, `imagen`).
-2. **`Plataforma`**: Servicios de streaming (`Crunchyroll`, `Netflix`, `Prime Video`, etc.) con logotipo (`logo`).
-3. **`Disponibilidad`**: Tabla intermedia (`through`) entre `Anime`, `Plataforma` e `Idioma` con atributos propios (`subtitulos`, `doblaje`, `fecha_inicio`, `fecha_fin`, `activo`).
-4. **`Accesibilidad`**: Ficha `OneToOne` asociada a cada anime con sus opciones (`subtitulos_accesibles`, `audiodescripcion`, `descripcion_sonidos`, `lengua_signos`, `doblaje`, `contraste_visual`).
-5. **`TipoDiscapacidad`**: Clasificación de necesidades (`Discapacidad Auditiva`, `Discapacidad Visual`, `Sensibilidad Fotosensible`).
-6. **`Idioma`**: Catálogo de idiomas y códigos ISO (`es-ES`, `ja-JP`, `en-US`).
-7. **`Usuario`**: Cuentas de usuario de la plataforma.
-8. **`PerfilAccesibilidad`**: Preferencias individuales `OneToOne` de cada usuario.
-9. **`Valoracion`**: Puntuaciones y reseñas de accesibilidad realizadas por los usuarios sobre los animes.
-10. **`Voluntario`**: Perfil colaborador asociado `OneToOne` a un usuario, con puntos y especialidad.
-11. **`Colaboracion`**: Trabajos de subtitulado, audiodescripción o revisión realizados por voluntarios.
-12. **`Insignia`**: Logros y reconocimientos desbloqueables por los voluntarios con icono personalizado (`icono`).
+## 3. Archivos creados y modificados
 
----
+- `AniAccess/forms.py`: formularios, widgets y validaciones.
+- `AniAccess/views.py`: vistas de creación.
+- `AniAccess/urls.py`: rutas de acceso a los formularios.
+- `AniAccess/templates/AniAccess/crud/crear.html`: plantilla reutilizable.
+- `AniAccess/templates/AniAccess/crud/menu_crear.html`: menú de creación.
+- `AniAccess/templates/AniAccess/navbar.html`: enlace de navegación.
+- `AniAccess/static/AniAccess/css/estilos.css`: estilos de los formularios.
 
-## Mapa de URLs y Vistas
+## 4. Validaciones
 
-| Nº | Sección | Ruta URL | Nombre de ruta (`name`) | Vista (`views.py`) |
-| :- | :--- | :--- | :--- | :--- |
-| 0 | **Inicio** | `/` | `index` | `index` |
-| 1 | **Catálogo de animes** | `/animes/` | `catalogo_animes` | `catalogo_animes` |
-| 2 | **Detalle del anime** | `/animes/<int:id>/` | `detalle_anime` | `detalle_anime` |
-| 3 | **Comparador de plataformas** | `/plataformas/` | `comparador_plataformas` | `comparador_plataformas` |
-| 4 | **Buscador de accesibilidad** | `/accesibilidad/` | `buscador_accesibilidad` | `buscador_accesibilidad` |
-| 5 | **Perfil de usuario** | `/usuarios/<str:nombre>/` | `perfil_usuario` | `perfil_usuario` |
-| 6 | **Animes favoritos** | `/usuarios/<str:nombre>/favoritos/` | `animes_favoritos` | `animes_favoritos` |
-| 7 | **Ranking de accesibilidad** | `/ranking-accesibilidad/` | `ranking_accesibilidad` | `ranking_accesibilidad` |
-| 8 | **Ranking de voluntarios** | `/voluntariado/` | `ranking_voluntarios` | `ranking_voluntarios` |
-| 9 | **Detalle de colaboración** | `/voluntariado/colaboraciones/<int:id>/<str:estado>/` | `detalle_colaboracion` | `detalle_colaboracion` |
-| 10 | **Catálogo de insignias** | `/voluntariado/insignias/` | `catalogo_insignias` | `catalogo_insignias` |
+### Anime
 
-### Páginas de error personalizadas (`mysite/urls.py`)
+- El título debe tener al menos tres caracteres.
+- La sinopsis debe tener al menos diez caracteres.
+- El título debe ser único.
+- El año de estreno debe estar entre 1900 y 2100.
+- El número de episodios no puede ser negativo.
+- La imagen debe tener un formato válido y no superar los 5 MB.
 
-- **`400.html`** (`handler400` → `error_400`): Solicitud incorrecta.
-- **`403.html`** (`handler403` → `error_403`): Acceso denegado.
-- **`404.html`** (`handler404` → `error_404`): Página no encontrada.
-- **`500.html`** (`handler500` → `error_500`): Error interno del servidor.
+### Plataforma
 
----
+- El nombre debe tener al menos dos caracteres.
+- La descripción debe tener al menos diez caracteres.
+- El nombre debe ser único.
+- La dirección web debe ser una URL válida.
+- El logotipo debe ser una imagen válida y no superar los 5 MB.
 
-## Diseño y Recursos Multimedia (`static/` y `media/`)
+### Usuario
 
-- **Interfaz oscura accesible (`estilos.css`):** Diseñada con variables CSS personalizadas, rejillas adaptables (`CSS Grid`), tarjetas de presentación y tipografías `Space Grotesk` y `DM Sans`.
-- **Gestión de imágenes (`MEDIA_URL` y `MEDIA_ROOT`):** Configurada en `mysite/settings.py` y servida en desarrollo desde `mysite/urls.py`. Incluye portadas de animes encuadradas sin recortes (`object-fit: contain`), logotipos de plataformas e iconos de insignias procesados con fondo transparente en formato `PNG`.
+- El nombre de usuario debe tener al menos tres caracteres.
+- El nombre de usuario debe ser único.
+- El correo electrónico debe tener un formato válido y ser único.
+- La fecha de nacimiento no puede ser futura.
 
----
+### Valoracion
 
-## Instalación y puesta en marcha
+- La puntuación debe estar entre 1 y 5.
+- La valoración del audio debe estar entre 1 y 5.
+- La valoración de subtítulos debe estar entre 1 y 5.
+- La accesibilidad general debe estar entre 1 y 5.
+- La precisión de accesibilidad debe estar entre 1 y 5.
+- El usuario y el anime deben existir en la base de datos.
 
-1. **Activar el entorno virtual:**
-   ```bash
-   source myvenv/bin/activate
-   ```
+### Insignia
 
-2. **Aplicar las migraciones a la base de datos:**
-   ```bash
-   python3 manage.py migrate
-   ```
+- El nombre debe tener al menos tres caracteres.
+- La descripción debe tener al menos diez caracteres.
+- El nombre debe ser único.
+- Los puntos necesarios y las colaboraciones necesarias no pueden ser negativos.
+- El icono debe ser una imagen válida y no superar los 5 MB.
 
-3. **Cargar los datos iniciales de prueba (fixture):**
-   ```bash
-   python3 manage.py loaddata datos_iniciales.json
-   ```
+### Colaboracion
 
-4. **Arrancar el servidor de desarrollo:**
-   ```bash
-   python3 manage.py runserver
-   ```
+- El título debe tener al menos tres caracteres.
+- La descripción debe tener al menos diez caracteres.
+- El voluntario debe existir en la base de datos.
+- El estado y el tipo deben pertenecer a las opciones del modelo.
+- Los puntos obtenidos no pueden ser negativos.
+- El archivo no puede superar los 5 MB.
+- Las extensiones permitidas son PDF, TXT, SRT y VTT.
 
-5. **Acceder a la aplicación:**
-   - Web pública: `http://127.0.0`
-   - Panel de administración: `http://127.0.0admin/`
+Los formularios también aplican las restricciones de obligatoriedad, longitud máxima y tipo de dato definidas en los modelos.
 
----
+Los errores se muestran junto al campo correspondiente y los datos incorrectos no se guardan.
 
-## Consultas ORM y SQL RAW
+## 5. Widgets utilizados
 
-Todas las vistas implementan consultas optimizadas mediante el **ORM de Django** (`select_related`, `prefetch_related`, `annotate`, `Count`, `Avg`, objetos `Q` y `distinct`), acompañadas de su consulta equivalente en **SQL RAW** (`Model.objects.raw()`) documentada y comentada dentro de `AniAccess/views.py`.
+| Modelo | Campo | Widget |
+|---|---|---|
+| Anime | sinopsis | Textarea |
+| Plataforma | web | URLInput |
+| Usuario | fecha_nacimiento | DateInput |
+| Valoracion | puntuacion | NumberInput |
+| Insignia | activa | CheckboxInput |
+| Colaboracion | estado | Select |
 
----
+También se utilizan widgets de fecha y hora y de subida de archivos.
 
-## Templates de Django (actividad de plantillas)
+## 6. Imágenes y archivos
 
-### Estructura y herencia
+Los formularios permiten subir los siguientes recursos:
 
-- `base.html`: plantilla principal de la aplicación.
-- `navbar.html`: menú de navegación superior.
-- `footer.html`: pie de página.
-- `base.html` incluye el menú y el pie mediante `include`.
-- Todas las páginas heredan de `base.html` mediante `extends`.
-- La plantilla base contiene los bloques `title`, `header` y `content`.
-- Las plantillas de listas utilizan archivos parciales dentro de
-  `templates/AniAccess/includes/` para separar el contenido de los bucles.
+- Portadas de anime.
+- Logotipos de plataformas.
+- Iconos de insignias.
+- Archivos de colaboraciones.
 
-### Recursos estáticos
+Para recoger estos archivos se utiliza `request.FILES` y el atributo `enctype="multipart/form-data"`.
 
-Los recursos se cargan mediante el sistema `static` de Django:
+La visualización de los archivos se completará en la rama CRUD_Leer.
 
-- CSS: `static/AniAccess/css/estilos.css`
-- JavaScript: `static/AniAccess/js/scripts.js`
-- Logotipo: `static/AniAccess/img/logo.svg`
+## 7. Enlaces de acceso
 
-El CSS y JavaScript se cargan desde `base.html`.
-El logotipo se utiliza desde `navbar.html`.
+Es necesario iniciar sesión con un usuario administrador.
 
-### Template tags utilizados
+- Menú: http://127.0.0.1:8000/crud/crear/
+- Anime: http://127.0.0.1:8000/crud/crear/anime/
+- Plataforma: http://127.0.0.1:8000/crud/crear/plataforma/
+- Usuario: http://127.0.0.1:8000/crud/crear/usuario/
+- Valoración: http://127.0.0.1:8000/crud/crear/valoracion/
+- Insignia: http://127.0.0.1:8000/crud/crear/insignia/
+- Colaboración: http://127.0.0.1:8000/crud/crear/colaboracion/
 
-| Template tag | Ubicación |
-|---|---|
-| extends | Todas las páginas |
-| include | base.html y plantillas parciales de includes/ |
-| block | base.html (title, header y content) |
-| if | catalogo_animes.html, detalle_anime.html y perfil_usuario.html |
-| else | catalogo_animes_bucle_4.html y detalle_anime.html |
-| for | Catálogos, rankings, favoritos y perfiles |
-| empty | Listas de animes, plataformas, insignias y rankings |
-| url | navbar.html y enlaces internos |
-| static | base.html y navbar.html |
-| load | base.html y navbar.html |
+## 8. Seguridad
 
-### Operadores utilizados en los IF
+Los formularios utilizan el método POST y protección CSRF.
 
-Se utilizan los siguientes operadores:
+Las vistas de creación están restringidas a usuarios administradores mediante el decorador `staff_member_required`.
 
-| Operador | Ubicación |
-|---|---|
-| == | includes/catalogo_animes_bucle_4.html |
-| != | includes/catalogo_animes_bucle_4.html |
-| or | includes/catalogo_animes_bucle_4.html |
-| and | includes/catalogo_animes_bucle_4.html |
-| >= | includes/catalogo_animes_bucle_4.html |
-| > | includes/catalogo_animes_bucle_4.html |
+## 9. Relación con la rúbrica
 
-### Filtros utilizados
+| Requisito | Puntuación |
+|---|---:|
+| Crear Anime | 0,5 |
+| Crear Plataforma | 0,5 |
+| Crear Usuario | 0,5 |
+| Crear Valoracion | 0,5 |
+| Crear Insignia | 0,5 |
+| Crear Colaboracion | 0,5 |
+| Total de la operación Crear | 3 puntos |
 
-Se utilizan los siguientes filtros de Django:
+Esta rama incluye los seis widgets diferentes y las validaciones de los formularios exigidas en el enunciado.
 
-| Filtro | Ubicación |
-|---|---|
-| date | detalle_colaboracion.html, perfil_usuario.html y otras plantillas |
-| default | detalle_anime_bucle_11.html y detalle_colaboracion.html |
-| yesno | perfil_usuario.html y otras plantillas |
-| floatformat | detalle_anime.html y ranking_accesibilidad.html |
-| truncatewords | catalogo_animes_bucle_4.html y otras plantillas |
-| upper | includes/catalogo_animes_bucle_4.html |
-| lower | perfil_usuario.html |
-| capfirst | includes/catalogo_animes_bucle_4.html |
-| title | includes/catalogo_animes_bucle_4.html |
-| default_if_none | includes/catalogo_animes_bucle_4.html |
-| length | catalogo_animes.html |
-| pluralize | catalogo_animes.html |
+## 10. Conclusión
 
-### Formato de fechas
+Esta rama desarrolla la creación de registros de seis modelos de AniAccess utilizando ModelForm, validaciones de Django, plantillas reutilizables y formularios con soporte para archivos multimedia.
 
-Las fechas se muestran utilizando el filtro `date`:
-
-- `d/m/Y`: día, mes y año.
-- `d/m/Y H:i`: día, mes, año y hora.
-
-También se utilizan los filtros `default` para mostrar textos alternativos
-cuando una fecha no está disponible.
+Las operaciones de búsqueda, actualización y eliminación se desarrollarán en sus respectivas ramas antes de integrarlas en la rama CRUD.
