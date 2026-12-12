@@ -6,6 +6,7 @@
                 <span>AniAccess</span>
             </a>
             <nav class="main-nav">
+                {% if request.user.is_staff %}<a href="{% url 'menu_eliminar' %}">Eliminar registros</a>{% endif %}
                 <a href="{% url 'index' %}">Inicio</a>
                 <a href="{% url 'catalogo_animes' %}">Animes</a>
                 <a href="{% url 'comparador_plataformas' %}">Plataformas</a>

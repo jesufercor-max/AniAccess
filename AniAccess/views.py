@@ -1,4 +1,7 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib import messages
+from django.contrib.admin.views.decorators import staff_member_required
+from django.db.models.deletion import ProtectedError, RestrictedError
 from django.db.models import Q, Count, Avg
 from .models import (
     Anime, Plataforma, Disponibilidad, Accesibilidad,
@@ -236,3 +239,303 @@ def error_404(request, exception):
 
 def error_500(request):
     return render(request, 'AniAccess/500.html', status=500)
+
+# ==========================================
+# CRUD - ELIMINAR
+# ==========================================
+
+@staff_member_required
+def menu_eliminar(request):
+
+    return render(
+        request,
+        'AniAccess/crud/menu_eliminar.html'
+    )
+
+# LISTADO DE ANIMES PARA ELIMINAR
+
+@staff_member_required
+def listado_eliminar_animes(request):
+
+    resultados = Anime.objects.all().order_by('titulo')
+
+    return render(request, 'AniAccess/crud/listado_eliminar.html', {
+        'resultados': resultados,
+        'titulo': 'Seleccionar anime para eliminar',
+        'modelo': 'anime',
+        'url_eliminar': 'eliminar_anime'
+    })
+
+
+# ELIMINAR ANIME
+
+@staff_member_required
+def eliminar_anime(request, id):
+
+    anime = get_object_or_404(Anime, id=id)
+
+    if request.method == 'POST':
+
+        try:
+            anime.delete()
+
+            messages.success(
+                request,
+                "Anime eliminado correctamente."
+            )
+
+        except (ProtectedError, RestrictedError):
+
+            messages.error(
+                request,
+                "No se puede eliminar porque tiene registros relacionados protegidos."
+            )
+
+        return redirect('listado_eliminar_animes')
+
+    return render(request, 'AniAccess/crud/eliminar.html', {
+        'objeto': anime,
+        'titulo': 'Eliminar anime',
+        'modelo': 'anime',
+        'url_volver': 'listado_eliminar_animes'
+    })
+
+# LISTADO DE PLATAFORMAS PARA ELIMINAR
+
+@staff_member_required
+def listado_eliminar_plataformas(request):
+
+    resultados = Plataforma.objects.all().order_by('nombre')
+
+    return render(request, 'AniAccess/crud/listado_eliminar.html', {
+        'resultados': resultados,
+        'titulo': 'Seleccionar plataforma para eliminar',
+        'modelo': 'plataforma',
+        'url_eliminar': 'eliminar_plataforma'
+    })
+
+
+# ELIMINAR PLATAFORMA
+
+@staff_member_required
+def eliminar_plataforma(request, id):
+
+    plataforma = get_object_or_404(Plataforma, id=id)
+
+    if request.method == 'POST':
+
+        try:
+            plataforma.delete()
+
+            messages.success(
+                request,
+                "Plataforma eliminada correctamente."
+            )
+
+        except (ProtectedError, RestrictedError):
+
+            messages.error(
+                request,
+                "No se puede eliminar porque tiene registros relacionados protegidos."
+            )
+
+        return redirect('listado_eliminar_plataformas')
+
+    return render(request, 'AniAccess/crud/eliminar.html', {
+        'objeto': plataforma,
+        'titulo': 'Eliminar plataforma',
+        'modelo': 'plataforma',
+        'url_volver': 'listado_eliminar_plataformas'
+    })
+
+# LISTADO DE USUARIOS PARA ELIMINAR
+
+@staff_member_required
+def listado_eliminar_usuarios(request):
+
+    resultados = Usuario.objects.all().order_by('nombre_usuario')
+
+    return render(request, 'AniAccess/crud/listado_eliminar.html', {
+        'resultados': resultados,
+        'titulo': 'Seleccionar usuario para eliminar',
+        'modelo': 'usuario',
+        'url_eliminar': 'eliminar_usuario'
+    })
+
+
+# ELIMINAR USUARIO
+
+@staff_member_required
+def eliminar_usuario(request, id):
+
+    usuario = get_object_or_404(Usuario, id=id)
+
+    if request.method == 'POST':
+
+        try:
+            usuario.delete()
+
+            messages.success(
+                request,
+                "Usuario eliminado correctamente."
+            )
+
+        except (ProtectedError, RestrictedError):
+
+            messages.error(
+                request,
+                "No se puede eliminar porque tiene registros relacionados protegidos."
+            )
+
+        return redirect('listado_eliminar_usuarios')
+
+    return render(request, 'AniAccess/crud/eliminar.html', {
+        'objeto': usuario,
+        'titulo': 'Eliminar usuario',
+        'modelo': 'usuario',
+        'url_volver': 'listado_eliminar_usuarios'
+    })
+
+# LISTADO DE VALORACIONES PARA ELIMINAR
+
+@staff_member_required
+def listado_eliminar_valoraciones(request):
+
+    resultados = Valoracion.objects.all().order_by('-fecha')
+
+    return render(request, 'AniAccess/crud/listado_eliminar.html', {
+        'resultados': resultados,
+        'titulo': 'Seleccionar valoración para eliminar',
+        'modelo': 'valoracion',
+        'url_eliminar': 'eliminar_valoracion'
+    })
+
+
+# ELIMINAR VALORACION
+
+@staff_member_required
+def eliminar_valoracion(request, id):
+
+    valoracion = get_object_or_404(Valoracion, id=id)
+
+    if request.method == 'POST':
+
+        try:
+            valoracion.delete()
+
+            messages.success(
+                request,
+                "Valoración eliminada correctamente."
+            )
+
+        except (ProtectedError, RestrictedError):
+
+            messages.error(
+                request,
+                "No se puede eliminar porque tiene registros relacionados protegidos."
+            )
+
+        return redirect('listado_eliminar_valoraciones')
+
+    return render(request, 'AniAccess/crud/eliminar.html', {
+        'objeto': valoracion,
+        'titulo': 'Eliminar valoración',
+        'modelo': 'valoracion',
+        'url_volver': 'listado_eliminar_valoraciones'
+    })
+
+# LISTADO DE INSIGNIAS PARA ELIMINAR
+
+@staff_member_required
+def listado_eliminar_insignias(request):
+
+    resultados = Insignia.objects.all().order_by('nombre')
+
+    return render(request, 'AniAccess/crud/listado_eliminar.html', {
+        'resultados': resultados,
+        'titulo': 'Seleccionar insignia para eliminar',
+        'modelo': 'insignia',
+        'url_eliminar': 'eliminar_insignia'
+    })
+
+
+# ELIMINAR INSIGNIA
+
+@staff_member_required
+def eliminar_insignia(request, id):
+
+    insignia = get_object_or_404(Insignia, id=id)
+
+    if request.method == 'POST':
+
+        try:
+            insignia.delete()
+
+            messages.success(
+                request,
+                "Insignia eliminada correctamente."
+            )
+
+        except (ProtectedError, RestrictedError):
+
+            messages.error(
+                request,
+                "No se puede eliminar porque tiene registros relacionados protegidos."
+            )
+
+        return redirect('listado_eliminar_insignias')
+
+    return render(request, 'AniAccess/crud/eliminar.html', {
+        'objeto': insignia,
+        'titulo': 'Eliminar insignia',
+        'modelo': 'insignia',
+        'url_volver': 'listado_eliminar_insignias'
+    })
+
+# LISTADO DE COLABORACIONES PARA ELIMINAR
+
+@staff_member_required
+def listado_eliminar_colaboraciones(request):
+
+    resultados = Colaboracion.objects.all().order_by('-fecha_creacion')
+
+    return render(request, 'AniAccess/crud/listado_eliminar.html', {
+        'resultados': resultados,
+        'titulo': 'Seleccionar colaboración para eliminar',
+        'modelo': 'colaboracion',
+        'url_eliminar': 'eliminar_colaboracion'
+    })
+
+
+# ELIMINAR COLABORACION
+
+@staff_member_required
+def eliminar_colaboracion(request, id):
+
+    colaboracion = get_object_or_404(Colaboracion, id=id)
+
+    if request.method == 'POST':
+
+        try:
+            colaboracion.delete()
+
+            messages.success(
+                request,
+                "Colaboración eliminada correctamente."
+            )
+
+        except (ProtectedError, RestrictedError):
+
+            messages.error(
+                request,
+                "No se puede eliminar porque tiene registros relacionados protegidos."
+            )
+
+        return redirect('listado_eliminar_colaboraciones')
+
+    return render(request, 'AniAccess/crud/eliminar.html', {
+        'objeto': colaboracion,
+        'titulo': 'Eliminar colaboración',
+        'modelo': 'colaboracion',
+        'url_volver': 'listado_eliminar_colaboraciones'
+    })

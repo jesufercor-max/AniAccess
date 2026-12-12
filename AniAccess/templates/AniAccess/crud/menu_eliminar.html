@@ -1,0 +1,83 @@
+{% extends 'AniAccess/base.html' %}
+
+{% block title %}
+    Eliminar registros - AniAccess
+{% endblock %}
+
+{% block content %}
+
+<h1>Eliminar registros</h1>
+
+<p>Selecciona el modelo del que deseas eliminar registros.</p>
+
+<div class="crud-grid">
+
+    <article class="crud-tarjeta">
+        <h2>Anime</h2>
+
+        <p>Eliminar animes del catálogo.</p>
+
+        <a href="{% url 'listado_eliminar_animes' %}"
+           class="crud-boton-eliminar">
+            Eliminar animes
+        </a>
+    </article>
+
+    <article class="crud-tarjeta">
+        <h2>Plataforma</h2>
+
+        <p>Eliminar plataformas registradas.</p>
+
+        <a href="{% url 'listado_eliminar_plataformas' %}"
+           class="crud-boton-eliminar">
+            Eliminar plataformas
+        </a>
+    </article>
+
+    <article class="crud-tarjeta">
+        <h2>Usuario</h2>
+
+        <p>Eliminar usuarios registrados.</p>
+
+        <a href="{% url 'listado_eliminar_usuarios' %}"
+           class="crud-boton-eliminar">
+            Eliminar usuarios
+        </a>
+    </article>
+
+    <article class="crud-tarjeta">
+        <h2>Valoración</h2>
+
+        <p>Eliminar valoraciones de accesibilidad.</p>
+
+        <a href="{% url 'listado_eliminar_valoraciones' %}"
+           class="crud-boton-eliminar">
+            Eliminar valoraciones
+        </a>
+    </article>
+
+    <article class="crud-tarjeta">
+        <h2>Insignia</h2>
+
+        <p>Eliminar insignias disponibles.</p>
+
+        <a href="{% url 'listado_eliminar_insignias' %}"
+           class="crud-boton-eliminar">
+            Eliminar insignias
+        </a>
+    </article>
+
+    <article class="crud-tarjeta">
+        <h2>Colaboración</h2>
+
+        <p>Eliminar colaboraciones de voluntarios.</p>
+
+        <a href="{% url 'listado_eliminar_colaboraciones' %}"
+           class="crud-boton-eliminar">
+            Eliminar colaboraciones
+        </a>
+    </article>
+
+</div>
+
+{% endblock %}

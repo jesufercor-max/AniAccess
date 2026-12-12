@@ -1,0 +1,77 @@
+{% extends 'AniAccess/base.html' %}
+
+{% block title %}
+    {{ titulo }} - AniAccess
+{% endblock %}
+
+{% block content %}
+
+<section class="crud-confirmacion">
+
+    <h1>{{ titulo }}</h1>
+
+    <p>¿Estás seguro de que deseas eliminar este registro?</p>
+
+    <h2>{{ objeto }}</h2>
+
+    <p>ID: {{ objeto.id }}</p>
+
+    <!-- IMAGEN O ARCHIVO DEL REGISTRO -->
+
+    {% if modelo == 'anime' and objeto.imagen %}
+
+        <img src="{{ objeto.imagen.url }}"
+             alt="{{ objeto.titulo }}"
+             class="crud-imagen-confirmacion">
+
+    {% elif modelo == 'plataforma' and objeto.logo %}
+
+        <img src="{{ objeto.logo.url }}"
+             alt="{{ objeto.nombre }}"
+             class="crud-imagen-confirmacion">
+
+    {% elif modelo == 'insignia' and objeto.icono %}
+
+        <img src="{{ objeto.icono.url }}"
+             alt="{{ objeto.nombre }}"
+             class="crud-imagen-confirmacion">
+
+    {% elif modelo == 'colaboracion' and objeto.archivo_entrega %}
+
+        <p>
+            <a href="{{ objeto.archivo_entrega.url }}"
+               target="_blank"
+               rel="noopener noreferrer">
+                Ver archivo asociado
+            </a>
+        </p>
+
+    {% endif %}
+
+    <p class="crud-aviso-eliminar">
+
+        Esta acción es permanente y no se puede deshacer
+        desde la aplicación.
+
+        También pueden eliminarse registros relacionados
+        dependiendo de las relaciones del modelo.
+
+    </p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <button type="submit" class="crud-boton-eliminar">
+            Confirmar eliminación
+        </button>
+
+        <a href="{% url url_volver %}" class="crud-boton">
+            Cancelar
+        </a>
+
+    </form>
+
+</section>
+
+{% endblock %}
